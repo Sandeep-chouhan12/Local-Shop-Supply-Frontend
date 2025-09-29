@@ -1,0 +1,14 @@
+<div class="category-strip-wrapper">
+  <div class="category-strip" #scrollContainer>
+    <div
+      class="category-card"
+      *ngFor="let category of categories"
+      (click)="onCategorySelect(category)"
+    >
+      <div class="category-image-container">
+        <img [src]="category.image" alt="{{ category.categoryName }}" />
+      </div>
+      <p>{{ category.categoryName }}</p>
+    </div>
+  </div>
+</div>

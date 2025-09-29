@@ -1,0 +1,182 @@
+<div class="d-flex gap-2 align-items-center">
+<h2 class="font-18 medium black mb-0" (click)="goBack()">
+   <img src="assets/images/svg/Back-Icon.svg" class="cursor-pointer" height="30" width="30"  />
+      Back</h2>
+</div>
+<div class="container py-4" *ngIf="order">
+    <h2 class="text-center mb-4 text-primary fw-bold border-bottom pb-2">Order Details</h2>
+
+    <!-- Order Summary -->
+    <div class="card mb-4 shadow-sm border-primary">
+        <div class="card-header bg-primary text-white fw-semibold">Order Summary</div>
+        <div class="card-body">
+            <div class="row mb-2">
+                <!-- <div class="col-md-6"><strong>Order ID:</strong> {{ order.id }}</div> -->
+                <div class="col-md-6"><strong>Total Amount:</strong> ₹{{ order.totalAmount }}</div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-md-6">
+                    <strong>Order Status:</strong>
+                    <span class="badge bg-info text-dark">{{ order.orderStatus }}</span>
+                </div>
+                <div class="col-md-6">
+                    <strong>Payment Status:</strong>
+                    <span class="badge bg-warning text-dark">{{ order.paymentStatus }}</span>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-md-6"><strong>Payment Method:</strong> {{ order.paymentMethod }}</div>
+                <!-- <div class="col-md-6"><strong>Transaction ID:</strong> {{ order.transactionId }}</div> -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Info -->
+    <div class="card mb-4 shadow-sm border-success">
+        <div class="card-header bg-success text-white fw-semibold">Shop Information</div>
+        <div class="card-body d-flex align-items-center">
+            <img [src]="order.shop.profileImage" alt="Profile Image" class="rounded-circle me-3 border" width="80"
+                height="80">
+            <div>
+                <p><strong>Shop Name:</strong> {{ order.shop.shopName }}</p>
+                <p><strong>Owner:</strong> {{ order.shop.name }}</p>
+                <p><strong>Email:</strong> {{ order.shop.email }}</p>
+                <p><strong>Mobile:</strong> {{ order.shop.mobile }}</p>
+                <p><strong>Status:</strong>
+                    <span class="badge" [ngClass]="{
+          'bg-success': order.shop.isVerified === 'VERIFIED',
+          'bg-warning': order.shop.isVerified === 'PENDING',
+          'bg-danger': order.shop.isVerified === 'REJECTED'
+        }">{{ order.shop.isVerified }}</span>
+                </p>
+                <!-- Button placed outside the status paragraph for better layout -->
+                <a  *ngIf="currentUserRole !== 'DELIVERY_PARTNER'" [routerLink]="[routes.USER_DETAILS_BASE_ROUTES, order.shop.id]"
+                    class="btn btn-sm btn-outline-success mt-2" style="font-weight: 600; letter-spacing: 0.05em;">
+                    View Details
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Delivery Person Info -->
+    <div class="card mb-4 shadow-sm border border-indigo">
+        <div class="card-header bg-indigo text-white fw-semibold">Delivery Person Details</div>
+        <div class="card-body">
+           <div *ngIf="order.deliveryPerson?.id; else assignButton">
+                <div class="d-flex align-items-center mb-3">
+                    <img [src]="order.deliveryPerson.profileImage" alt="Profile Image" width="80" height="80"
+                        class="rounded-circle me-3 border" *ngIf="order.deliveryPerson.profileImage">
+                    <div>
+                        <p><strong>Name:</strong> {{ order.deliveryPerson.name }}</p>
+                        <p><strong>Email:</strong> {{ order.deliveryPerson.email }}</p>
+                        <p><strong>Mobile:</strong> {{ order.deliveryPerson.mobile }}</p>
+                        <p><strong>Status:</strong>
+                            <span class="badge" [ngClass]="{
+              'bg-success': order.deliveryPerson.status === 'VERIFIED',
+              'bg-warning': order.deliveryPerson.status === 'PENDING',
+              'bg-danger': order.deliveryPerson.status === 'REJECTED'
+            }">{{ order.deliveryPerson.status }}</span>
+                        </p>
+                        <a *ngIf="currentUserRole !== 'DELIVERY_PARTNER'" [routerLink]="[routes.DELIVERYPERSONDETAILS_BASE_ROUTES, order.deliveryPerson.id]"
+                            class="btn btn-sm btn-outline-indigo mt-2"
+                            style="font-weight: 600; letter-spacing: 0.05em;">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <ng-template #assignButton>
+                <p>No delivery person assigned.</p>
+                <button class="btn btn-sm btn-outline-primary" (click)="assignDeliveryPerson()">Assign Delivery
+                    Person</button>
+            </ng-template>
+        </div>
+    </div>
+
+
+    <!-- Delivery Info -->
+    <div class="card mb-4 shadow-sm border-secondary">
+        <div class="card-header bg-secondary text-white fw-semibold">Delivery Information</div>
+        <div class="card-body">
+            <!-- <p><strong>Delivery Slot:</strong> {{ order.deliverySlot }}</p> -->
+            <p><strong>Delivery Status:</strong>
+                <span class="badge bg-info">{{ order.deliveryStatus }}</span>
+            </p>
+            <p><strong>Delivery Date:</strong> {{ parseLocalDateTime(order.deliveryDate) | date:'medium' }}</p>
+            <!-- <p><strong>Proof of Delivery:</strong> <a [href]="order.proofOfDelivery" target="_blank">View</a></p> -->
+            <p><strong>Delivery Person:</strong> {{ order.deliveryPerson?.name || 'Not Assigned' }}</p>
+            <p><strong>Start Time:</strong> {{ parseLocalDateTime(order.deliveryStartTime) | date:'medium' }}</p>
+            <p><strong>End Time:</strong> {{ parseLocalDateTime(order.deliveryEndTime) | date:'medium' }}</p>
+        </div>
+    </div>
+
+    <!-- Delivery Address -->
+    <div class="card mb-4 shadow-sm border-dark">
+        <div class="card-header bg-dark text-white fw-semibold">Delivery Address</div>
+        <div class="card-body">
+            <p><strong>Contact Person:</strong> {{ order.deliveryAddress.contactPerson }}</p>
+            <p><strong>Phone:</strong> {{ order.deliveryAddress.contactNumber }}</p>
+            <p><strong>Address:</strong>
+                {{ order.deliveryAddress.address }}, {{ order.deliveryAddress.city }},
+                {{ order.deliveryAddress.state }} - {{ order.deliveryAddress.postalCode }}
+            </p>
+        </div>
+    </div>
+
+    <!-- Product List -->
+    <div class="card mb-4 shadow-sm border-info">
+        <div class="card-header bg-info text-white fw-semibold">Product List</div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light text-center">
+                    <tr>
+                        <th>#</th>
+                        <th>Product Name</th>
+                        <th>Qty</th>
+                        <th>Price/Unit</th>
+                        <th>Total Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of order.productList; index as i">
+                        <td class="text-center">{{ i + 1 }}</td>
+                        <td>{{ item.productName }}</td>
+                        <td class="text-center">{{ item.quantity }}</td>
+                        <td>₹{{ item.pricePerUnit }}</td>
+                        <td>₹{{ item.totalPrice }}</td>
+                    </tr>
+                    <tr class="fw-bold bg-light">
+                        <td colspan="4" class="text-end pe-3 border-end">Total Amount:</td>
+                        <td class="text-start ps-3">₹{{ order.totalAmount }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Order Notes -->
+    <div class="card mb-4 shadow-sm border-warning">
+        <div class="card-header bg-warning text-dark fw-semibold">Order Notes</div>
+        <div class="card-body">
+            <p>{{ order.orderNotes || 'No notes added.' }}</p>
+        </div>
+    </div>
+
+    <!-- Extra Info -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-light fw-semibold">Additional Info</div>
+        <div class="card-body">
+            <p><strong>Cancellation Reason:</strong> {{ order.cancellationReason || 'N/A' }}</p>
+            <p><strong>Priority Order:</strong>
+                <span class="badge" [ngClass]="{ 'bg-danger': order.isPriority, 'bg-secondary': !order.isPriority }">
+                    {{ order.isPriority ? 'Yes' : 'No' }}
+                </span>
+            </p>
+            <p><strong>Order Placed date:</strong> {{ order.createdAt | date:'medium' }}</p>
+            <p><strong>Order Updated Date:</strong> {{ order.updatedAt | date:'medium' }}</p>
+        </div>
+    </div>
+     <app-pop [show]="showPopup" [message]="popMessage" (closed)="showPopup = false">
+    </app-pop>
+</div>

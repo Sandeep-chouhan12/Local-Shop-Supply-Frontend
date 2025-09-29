@@ -1,0 +1,182 @@
+body {
+  background: linear-gradient(135deg, #9bb6df 0%, #c3cfe2 100%);
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 8px 32px 0 rgba(31,38,135,0.10);
+  backdrop-filter: blur(6px);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: box-shadow 0.3s;
+}
+.glass-card:hover {
+  box-shadow: 0 12px 40px 0 rgba(31,38,135,0.18);
+}
+.main-image-container {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+  padding: 18px;
+  min-height: 350px;
+  position: relative;
+  transition: box-shadow 0.3s;
+  overflow: hidden; /* Prevents image overflow */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-product-image {
+  width: 100%;
+  max-width:450px;      /* Ensures image doesn't exceed container width */
+  max-height: 450px;     /* Ensures image doesn't exceed container height */
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s;
+  display: block;
+  margin: 0 auto;
+}
+.main-product-image:hover {
+  transform: scale(1.04) rotate(-2deg);
+}
+.wishlist-btn {
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.7rem;
+  color: #ff4081;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  transition: background 0.2s, color 0.2s;
+}
+.wishlist-btn:hover span,
+.wishlist-btn span.filled {
+  color: #e6005c;
+  text-shadow: 0 2px 8px #ffb3d1;
+}
+.add-to-cart-btn, .buy-now-btn {
+  min-width: 140px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(255,179,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.add-to-cart-btn {
+  background: linear-gradient(90deg, #ffb300 60%, #ffd54f 100%);
+  color: #fff;
+  border: none;
+}
+.buy-now-btn {
+  background: linear-gradient(90deg, #ff5722 60%, #ff8a65 100%);
+  color: #fff;
+  border: none;
+}
+.add-to-cart-btn:hover, .buy-now-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 6px 20px rgba(255,179,0,0.18);
+}
+.product-details-card {
+  border-radius: 18px;
+  background: rgba(255,255,255,0.92);
+}
+.badge.bg-gradient {
+  background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%) !important;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 8px rgba(67,233,123,0.15);
+}
+.star-animate {
+  transition: color 0.2s, transform 0.2s;
+  font-size: 1.3rem;
+}
+.star-animate:hover {
+  color: #ff9800 !important;
+  transform: scale(1.2) rotate(-10deg);
+}
+.fa-star, .fa-star-half-o {
+  color: #ffb300;
+}
+.fa-star-o {
+  color: #ccc;
+}
+.review-count {
+  color: #888;
+  font-size: 1.05rem;
+}
+.review-card {
+  background: rgba(255,255,255,0.95);
+  border-left: 5px solid #ffb300;
+  box-shadow: 0 2px 12px rgba(255,179,0,0.08);
+  transition: box-shadow 0.2s;
+}
+.review-card:hover {
+  box-shadow: 0 8px 32px rgba(255,179,0,0.18);
+}
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb300 60%, #ffd54f 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(255,179,0,0.12);
+}
+@media (max-width: 767px) {
+  .main-image-container, .product-details-card, .review-card {
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .main-product-image {
+    max-height: 220px;
+  }
+  .avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+}.product-bg {
+  background: linear-gradient(135deg, #fafdff 0%, #f3f8ff 100%);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(198, 201, 247, 0.08);
+  padding: 52px 18px;
+}
+
+@media (max-width: 767px) {
+  .product-bg {
+    padding: 12px 2px;
+    border-radius: 12px;
+  }
+
+}
+.out-of-stock-overlay {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 80, 80, 0.92);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(255,80,80,0.12);
+  text-align: center;
+  pointer-events: none;
+}
+.buy-now-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(0.3);
+}

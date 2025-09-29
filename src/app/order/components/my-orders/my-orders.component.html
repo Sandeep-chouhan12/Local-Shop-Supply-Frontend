@@ -1,0 +1,139 @@
+<div class="d-flex gap-2 align-items-center">
+  <h2 class="font-18 medium black mb-0" (click)="goBack()">
+    <img src="assets/images/svg/Back-Icon.svg" class="cursor-pointer" height="30" width="30" />
+    Back
+  </h2>
+</div>
+<div class="container py-4">
+  <h2 class="text-center mb-5 fw-bold text-uppercase">🧾 My Orders</h2>
+
+  <!-- Loader -->
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <!-- No Orders Message -->
+  <div *ngIf="!loading && orders.length === 0" class="text-center text-muted fs-5">
+    You haven't placed any orders yet.
+  </div>
+
+  <!-- Orders List -->
+  <div *ngFor="let order of orders" class="card mb-5 shadow-lg border-0 rounded-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center rounded-top-4">
+      <span><strong>Order ID:</strong> {{ order.id }}</span>
+      <span>
+        <span class="badge bg-light text-dark">Order: {{ order.orderStatus }}</span>
+        <span class="badge bg-warning text-dark ms-2">Payment: {{ order.paymentStatus }}</span>
+      </span>
+    </div>
+
+    <div class="card-body">
+      <div class="row gy-3">
+        <!-- Order Info -->
+        <div class="col-md-6">
+          <p><strong>Ordered On:</strong> {{ formatDate(order.createdAt) }}</p>
+          <p><strong>Payment Method:</strong> {{ order.paymentMethod }}</p>
+          <p><strong>Delivery Status:</strong> {{ order.deliveryStatus }}</p>
+          <p *ngIf="order.deliveryDate">
+            <strong>Delivery Date:</strong> {{ parseLocalDateTime(order.deliveryDate) }}
+          </p>
+          <p><strong>Total Amount:</strong> ₹{{ order.totalAmount }}</p>
+        </div>
+
+        <!-- Delivery Address -->
+        <div class="col-md-6">
+          <p><strong>Delivery Address:</strong></p>
+          <address class="ps-3">
+            {{ order.deliveryAddress.contactPerson }}<br />
+            {{ order.deliveryAddress.contactNumber }}<br />
+            {{ order.deliveryAddress.address }}<br />
+            {{ order.deliveryAddress.city }} - {{ order.deliveryAddress.postalCode }}
+          </address>
+        </div>
+      </div>
+
+      <!-- Product List -->
+      <div class="mt-4">
+        <strong>Products:</strong>
+        <div class="row gy-3 mt-2">
+          <div *ngFor="let item of order.productList" class="col-md-6">
+            <div class="d-flex align-items-center shadow-sm p-2 rounded-3 bg-light">
+              <img [src]="item.itemImage" alt="{{ item.productName }}" class="img-thumbnail me-3"
+                style="width: 60px; height: 60px; object-fit: cover;" />
+              <div>
+                <h6 class="mb-1">{{ item.productName }}</h6>
+                <small>Qty: {{ item.quantity }}</small><br />
+                <small>Price: ₹{{ item.totalPrice }}</small>
+              </div>
+            </div>
+
+            <div *ngIf="order.orderStatus === 'DELIVERED' && !item.reviewSubmitted" class="mt-2">
+              <button class="btn btn-sm btn-outline-primary" (click)="openReviewModal(item)">Write a Review</button>
+            </div>
+          </div>
+        </div> 
+      </div>
+
+      <!-- Cancellation Info -->
+      <div *ngIf="order.orderStatus === 'CANCELLED'" class="alert alert-danger mt-4">
+        <strong>Cancellation Reason:</strong> {{ order.cancellationReason }}
+      </div>
+
+      <!-- Cancel Order Button -->
+      <div *ngIf="canCancelOrder(order.orderStatus)" class="mt-3">
+        <button class="btn btn-outline-danger" (click)="openCancelModal(order)">Cancel Order</button>
+      </div>
+
+      <!-- Show Review Button for Delivered Orders -->
+
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" tabindex="-1" [ngClass]="{ 'show d-block': showCancelModal }" *ngIf="showCancelModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">Cancel Order</h5>
+        <button type="button" class="btn-close" (click)="closeCancelModal()"></button>
+      </div>
+      <div class="modal-body">
+        <p>Why are you cancelling this order?</p>
+        <textarea [(ngModel)]="cancelReason" class="form-control" rows="3" placeholder="Enter reason..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeCancelModal()">Close</button>
+        <button class="btn btn-danger" (click)="confirmCancel()">Confirm Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Review Modal -->
+<div class="modal fade" tabindex="-1" [ngClass]="{ 'show d-block': showReviewModal }" *ngIf="showReviewModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Write a Review</h5>
+        <button type="button" class="btn-close" (click)="closeReviewModal()"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>{{ selectedProduct?.productName }}</strong></p>
+        <label class="form-label">Rating:</label>
+        <select [(ngModel)]="review.rating" class="form-select mb-3">
+          <option value="" disabled selected>Select rating</option>
+          <option *ngFor="let r of [1,2,3,4,5]" [value]="r">{{ r }} Star{{ r > 1 ? 's' : '' }}</option>
+        </select>
+        <label class="form-label">Comment:</label>
+        <textarea [(ngModel)]="review.comment" class="form-control" rows="3"
+          placeholder="Write your feedback..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeReviewModal()">Close</button>
+        <button class="btn btn-primary" (click)="submitReview()">Submit Review</button>
+      </div>
+    </div>
+  </div>
+</div>

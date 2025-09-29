@@ -1,0 +1,27 @@
+<div class="d-flex flex-column gap-3 h-100">
+    <!-- Button -->
+    <div class="d-flex justify-content-end">
+        <button class="primary-button p-8-12  d-flex align-items-center gap-2" [routerLink]="routes.CREATE_CATEGORY_BASE_ROUTES">
+            <div class="plus_icon">
+                <img src="assets/images/svg/plus-icon.svg" height="12" width="12">
+            </div>
+            Create Category
+        </button>
+
+    </div>
+    <!-- Table -->
+
+    <app-dynamic-table [config]="agencyTableConfig"  
+    [onDeleteCategory]="onDeleteCategory.bind(this)"
+    [onSearchCategory]="onSearchCategory.bind(this)" 
+    ></app-dynamic-table> 
+  
+     <!-- [onUpdateDeliveryPersonStatus]="onUpdateDeliveryPersonStatus.bind(this)"
+        [onUpdateDeliveryPersonBlockStatus]="onUpdateDeliveryPersonBlockStatus.bind(this)"
+        [onDeleteDeliveryPerson]="onDeleteDeliveryPerson.bind(this)"
+        [onSearchDeliveryPersons]="onSearchDeliveryPersons.bind(this)"
+        [onFilterDeliveryPersons]="onFilterDeliveryPersons.bind(this)"> -->
+
+    <app-pop [show]="showPop" [message]="popMessage" (closed)="showPop = false">
+    </app-pop>
+</div>

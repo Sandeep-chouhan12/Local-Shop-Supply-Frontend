@@ -1,0 +1,103 @@
+<div class="d-flex gap-2 align-items-center">
+<h2 class="font-18 medium black mb-0" (click)="goBack()">
+   <img src="assets/images/svg/Back-Icon.svg" class="cursor-pointer" height="30" width="30"  />
+      Back</h2>
+</div>
+<div class="container py-5">
+    <div class="card shadow-lg rounded-5 border-0 overflow-hidden">
+        <div class="row g-0">
+
+            <!-- Left profile panel -->
+            <div class="col-md-4 bg-light d-flex flex-column align-items-center justify-content-center p-5"
+                style="background: linear-gradient(135deg, #f0f4ff, #d9e4ff);">
+                <img [src]="user.profileImage || 'assets/images/default-user.png'"
+                    class="rounded-circle shadow mb-3 border border-3 border-light"
+                    style="width: 160px; height: 160px; object-fit: cover;" />
+
+                <h3 class="fw-semibold mb-1">{{ user.shopName }}</h3>
+                <p class="text-muted small mb-2">{{ user.email }}</p>
+                <p class="text-muted small">Owner: {{ user.name }}</p>
+                <p class="text-muted small">Joined: {{ user.createdAt | date:'mediumDate' }}</p>
+
+                <span class="badge rounded-pill" [ngClass]="{
+                'bg-success': user.isVerified === 'VERIFIED',
+                'bg-danger': user.isVerified === 'REJECTED',
+                'bg-warning text-dark': user.isVerified === 'PENDING'
+              }">
+                    {{ user.isVerified }}
+                </span>
+            </div>
+
+            <!-- Right details panel -->
+            <div class="col-md-8 p-5">
+                <h4 class="mb-4 text-primary">Shop Details</h4>
+                <div class="row g-3">
+                    <div class="col-md-6"><strong>Email:</strong> {{ user.email }}</div>
+                    <div class="col-md-6"><strong>Mobile:</strong> {{ user.mobile }}</div>
+                    <div class="col-md-6"><strong>Owner Name:</strong> {{ user.name }}</div>
+                    <!-- <div class="col-md-6"><strong>License No:</strong> {{ user.businessLicenseNumber }}</div> -->
+                    <div class="col-md-6">
+                        <strong>License Document:</strong>
+                        <a [href]="user.businessLicenseNumber" target="_blank" *ngIf="user.businessLicenseNumber">
+                            <i class="bi bi-file-earmark-text" style="font-size: 1.5rem; color: #007bff;"
+                                title="View License"></i>
+                        </a>
+                    </div>
+
+                    <!-- <div class="col-md-6"><strong>Status Finalized:</strong> {{ user.statusFinalized ? 'Yes' : 'No' }}</div> -->
+                    <div class="col-md-6"><strong>Blocked:</strong> {{ user.isBlocked ? 'Yes' : 'No' }}</div>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Delivery Addresses -->
+                <h5 class="text-secondary mb-3">🏠 Delivery Address</h5>
+
+                <div *ngIf="sortedAddresses.length; else noAddress" class="border rounded p-3 mb-4">
+                    <p class="fw-semibold">
+                        Address {{ currentAddressIndex + 1 }} of {{ sortedAddresses.length }}
+                        <span *ngIf="sortedAddresses[currentAddressIndex].isDefault"
+                            class="badge bg-info ms-2">Default</span>
+                    </p>
+
+                    <p><strong>Contact Person:</strong> {{ sortedAddresses[currentAddressIndex].contactPerson }}</p>
+                    <p><strong>Contact Number:</strong> {{ sortedAddresses[currentAddressIndex].contactNumber }}</p>
+                    <p>
+                        <strong>Address:</strong> {{ sortedAddresses[currentAddressIndex].address }}
+                        <span *ngIf="sortedAddresses[currentAddressIndex].landmark">
+                            , Landmark: {{ sortedAddresses[currentAddressIndex].landmark }}
+                        </span>
+                    </p>
+                    <p>
+                        <strong>Location:</strong> {{ sortedAddresses[currentAddressIndex].city }},
+                        {{ sortedAddresses[currentAddressIndex].state }} -
+                        {{ sortedAddresses[currentAddressIndex].postalCode }},
+                        {{ sortedAddresses[currentAddressIndex].country }}
+                    </p>
+                    <p><strong>Type:</strong> {{ sortedAddresses[currentAddressIndex].addressType }}</p>
+                    <p
+                        *ngIf="sortedAddresses[currentAddressIndex].latitude && sortedAddresses[currentAddressIndex].longitude">
+                        <strong>Coordinates:</strong> {{ sortedAddresses[currentAddressIndex].latitude }},
+                        {{ sortedAddresses[currentAddressIndex].longitude }}
+                    </p>
+
+                    <!-- Navigation Buttons -->
+                    <div class="d-flex justify-content-between mt-3">
+                        <button class="btn btn-outline-secondary" (click)="prevAddress()"
+                            [disabled]="currentAddressIndex === 0">
+                            &lt; Previous
+                        </button>
+                        <button class="btn btn-outline-secondary" (click)="nextAddress()"
+                            [disabled]="currentAddressIndex === sortedAddresses.length - 1">
+                            Next &gt;
+                        </button>
+                    </div>
+                </div>
+
+                <ng-template #noAddress>
+                    <p class="text-muted">No delivery addresses available.</p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

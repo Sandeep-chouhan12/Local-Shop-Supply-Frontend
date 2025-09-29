@@ -1,0 +1,81 @@
+<div class="d-flex">
+    <div class="filter-sidebar bg-white p-3 shadow-sm">
+        <h5 class="text-primary mb-3">🔍 Filter Products</h5>
+
+        <div class="mb-3">
+            <label class="form-label">Discount</label>
+            <select class="form-select" [(ngModel)]="filters.Discount">
+                <option value="">All</option>
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Brand</label>
+            <input type="text" class="form-control" [(ngModel)]="filters.brand" placeholder="e.g. Samsung, Nike">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Availability</label>
+            <select class="form-select" [(ngModel)]="filters.availability">
+                <option value="">All</option>
+                <option value="ACTIVE">Available</option>
+                <option value="OUT_OF_STOCK">Out of Stock</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Min Price</label>
+            <input type="number" class="form-control" [(ngModel)]="filters.minPrice" placeholder="₹ Minimum">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Max Price</label>
+            <input type="number" class="form-control" [(ngModel)]="filters.maxPrice" placeholder="₹ Maximum">
+        </div>
+
+        <div class="d-grid gap-2 mt-3">
+            <button class="btn btn-outline-secondary" (click)="clearFilters()">Clear</button>
+            <button class="btn btn-primary" (click)="applyFilters()">Apply Filters</button>
+        </div>
+    </div>
+    <div class="flex-grow-1">
+        <div class="d-flex gap-2 align-items-center">
+
+            <h2 class="font-18 medium black mb-0" (click)="goBack()">
+                <img src="assets/images/svg/Back-Icon.svg" class="cursor-pointer" height="30" width="30" />
+                Back
+            </h2>
+        </div>
+        <div class="container">
+            <div *ngIf="(products?.length ?? 0) > 0; else noProducts" class="product-grid">
+                <div *ngFor="let product of products" class="product-card" (click)="viewProduct(product.id)"
+                    style="cursor: pointer; position: relative;">
+                    <div class="image-container">
+                        <img [src]="product.productImage" alt="{{ product.productName }}" />
+                        <div class="badge">{{ product.discount }}% OFF</div>
+                        <!-- <div class="wishlist" title="Add to Wishlist">&#10084;</div> -->
+                        <div *ngIf="product.status === 'OUT_OF_STOCK'" class="out-of-stock-overlay">
+                            Currently Not Available
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>{{ product.productName }}</h3>
+                        <p class="description">{{ product.description }}</p>
+                        <div class="rating">⭐ {{product.avgRating}}</div>
+                        <div class="price-section">
+                            <span class="price">₹{{ (product.price * (1 - product.discount / 100)) | number:'1.0-2'
+                                }}</span>
+                            <span class="original-price">₹{{ product.price | number:'1.0-0' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #noProducts>
+        <p class="no-products">No products available.</p>
+    </ng-template>
+</div>

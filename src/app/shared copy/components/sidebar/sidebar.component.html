@@ -1,0 +1,38 @@
+<!-- SIDEBAR -->
+<div class="sidebar h-100" id="sidebar">
+    <div class="logo d-flex justify-content-center">
+        <div class="logo-collapsed">
+            <img src="assets/images/svg/logo-collapsed.svg" class="p-3">
+        </div>
+        <div class="logo-sidebar">
+            <img src="assets/images/svg/Logo-sidebar.svg" class="p-3">
+        </div>
+    </div>
+
+    <div class="menu">
+        <ul class="d-flex flex-column p-0  gap-3 mb-0">
+  
+            <li class="cursor-pointer" [routerLink]="''" [ngClass]="{ 'active': isActiveRoute('/') }" id="dashboard">
+                <img src="assets/images/svg/Dashboard.svg"><span class="menu-text singleLine">Dashboard</span></li>
+            <li class="cursor-pointer" [routerLink]="'/user'" [ngClass]="{ 'active': isActiveRoute('/user') }"
+                id="user"> <img src="assets/images/svg/user.svg"><span class="menu-text singleLine">User</span></li>
+            <li class="cursor-pointer" [routerLink]="'/customer'" [ngClass]="{ 'active': isActiveRoute('/customer') }"
+                id="customer"><img src="assets/images/svg/customer.svg"><span
+                    class="menu-text singleLine">Customer</span>
+            </li>
+            <li class="cursor-pointer" [routerLink]="'/vendor'" [ngClass]="{ 'active': isActiveRoute('/vendor') }"
+                id="vendor"><img src="assets/images/svg/vendor.svg"><span class="menu-text singleLine">Vendor</span>
+            </li>
+            <li class="cursor-pointer" [routerLink]="'/managerole'"
+                [ngClass]="{ 'active': isActiveRoute('/managerole') }" id="managerole"><img
+                    src="assets/images/svg/Manage Role.svg"><span class="menu-text singleLine">Manage
+                    Role</span></li>
+            <li class="cursor-pointer" [routerLink]="'/serviceCategory'"
+                [ngClass]="{ 'active': isActiveRoute('/serviceCategory') }" id="serviceCategory"><img
+                    src="assets/images/svg/Service.svg"><span class="menu-text singleLine">Services</span></li>
+            <li class="cursor-pointer" [routerLink]="'/booking'" [ngClass]="{ 'active': isActiveRoute('/booking') }"
+                id="booking"><img src="assets/images/svg/Booking.svg"><span class="menu-text singleLine">Booking</span>
+            </li>
+        </ul>
+    </div>
+</div>

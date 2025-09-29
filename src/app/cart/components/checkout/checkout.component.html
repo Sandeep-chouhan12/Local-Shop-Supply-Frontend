@@ -1,0 +1,385 @@
+    <div class="d-flex gap-2 align-items-center">
+<h2 class="font-18 medium black mb-0" (click)="goBack()">
+   <img src="assets/images/svg/Back-Icon.svg" class="cursor-pointer" height="30" width="30"  />
+      Back</h2>
+</div>
+    <div class="checkout-container">
+        <!-- LEFT SIDE -->
+        <div class="checkout-left">
+           
+            <!-- Step 2: Delivery Address -->
+            <div class="step-box" >
+                <div class="step-header" (click)="proceedToNextStep(1)">
+                    <div class="step-number">1</div>
+                    <div class="step-title">DELIVERY ADDRESS</div>
+                </div>
+
+            
+                
+                <!-- Show Delivery Addresses -->
+            <div *ngIf="step === 1">
+                <div *ngFor="let addr of deliveryAddresses; let i = index"
+                    class="address-box shadow-sm rounded p-3 mb-3 border position-relative"
+                    [class.selected]="i === selectedAddressId">
+
+                    <input type="radio" name="address" [value]="i" (click)="selectAddress(i)"
+                        [checked]="i === selectedAddressId" />
+
+                    <!-- Normal View -->
+                    <div *ngIf="editIndex !== i; else editMode">
+                        <div class="address-info">
+                            <strong>{{ addr.contactPerson }}</strong> &nbsp; {{ addr.contactNumber }}
+                            <div class="address-detail text-muted mt-1">
+                                {{ addr.address }}, {{ addr.city }}, {{ addr.state }} - <strong>{{ addr.postalCode
+                                    }}</strong><br />
+                                <span class="badge bg-info text-dark me-1">{{ addr.addressType }}</span>
+                                <span *ngIf="addr.isDefault" class="badge bg-success">Default</span>
+                            </div>
+                        </div>
+
+                        <!-- Top-right Edit Button -->
+                        <div class="edit-btn-top" (click)="startEditingAddress(i)">
+                            ✏️ Edit
+                        </div>
+                    </div>
+
+                    <!-- Edit Mode -->
+                    <!-- Edit Mode -->
+                    <ng-template #editMode>
+                        <form [formGroup]="editableAddressForm" class="edit-address-form bg-light p-3 rounded shadow-sm">
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <label class="form-label">Name</label>
+                                    <input formControlName="contactPerson" class="form-control" placeholder="Full Name" />
+                                    <div class="text-danger small"
+                                        *ngIf="editableAddressForm.get('contactPerson')?.touched && editableAddressForm.get('contactPerson')?.invalid">
+                                        <div *ngIf="editableAddressForm.get('contactPerson')?.errors?.['required']">Name is
+                                            required</div>
+                                        <div *ngIf="editableAddressForm.get('contactPerson')?.errors?.['minlength']">Minimum
+                                            2 characters</div>
+                                        <div *ngIf="editableAddressForm.get('contactPerson')?.errors?.['maxlength']">Maximum
+                                            30 characters</div>
+                                        <div *ngIf="editableAddressForm.get('contactPerson')?.errors?.['pattern']">Only
+                                            letters allowed</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Mobile Number</label>
+                                    <input formControlName="contactNumber" class="form-control"
+                                        placeholder="10-digit Mobile" />
+                                    <div class="text-danger small"
+                                        *ngIf="editableAddressForm.get('contactNumber')?.touched && editableAddressForm.get('contactNumber')?.invalid">
+                                        <div *ngIf="editableAddressForm.get('contactNumber')?.errors?.['required']">Mobile
+                                            is required</div>
+                                        <div *ngIf="editableAddressForm.get('contactNumber')?.errors?.['pattern']">Invalid
+                                            mobile number</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">Full Address</label>
+                                    <textarea formControlName="address" class="form-control"
+                                        placeholder="Building, Street, Locality"></textarea>
+                                    <div class="text-danger small"
+                                        *ngIf="editableAddressForm.get('address')?.touched && editableAddressForm.get('address')?.invalid">
+                                        <div *ngIf="editableAddressForm.get('address')?.errors?.['required']">Address is
+                                            required</div>
+                                        <div *ngIf="editableAddressForm.get('address')?.errors?.['maxlength']">Max 255
+                                            characters allowed</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">City</label>
+                                    <input formControlName="city" class="form-control" placeholder="City" />
+                                    <div class="text-danger small"
+                                        *ngIf="editableAddressForm.get('city')?.touched && editableAddressForm.get('city')?.invalid">
+                                        <div *ngIf="editableAddressForm.get('city')?.errors?.['required']">City is required
+                                        </div>
+                                        <div *ngIf="editableAddressForm.get('city')?.errors?.['maxlength']">Max 100
+                                            characters</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">State</label>
+                                    <input formControlName="state" class="form-control" placeholder="State" />
+                                    <div class="text-danger small"
+                                        *ngIf="editableAddressForm.get('state')?.touched && editableAddressForm.get('state')?.invalid">
+                                        <div *ngIf="editableAddressForm.get('state')?.errors?.['required']">State is
+                                            required</div>
+                                        <div *ngIf="editableAddressForm.get('state')?.errors?.['maxlength']">Max 100
+                                            characters</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Pincode</label>
+                                    <input formControlName="postalCode" class="form-control"
+                                        placeholder="6-digit Pincode" />
+                                    <div class="text-danger small"
+                                        *ngIf="editableAddressForm.get('postalCode')?.touched && editableAddressForm.get('postalCode')?.invalid">
+                                        <div *ngIf="editableAddressForm.get('postalCode')?.errors?.['required']">Pincode is
+                                            required</div>
+                                        <div *ngIf="editableAddressForm.get('postalCode')?.errors?.['pattern']">Invalid
+                                            pincode format</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">Address Type</label>
+                                    <select formControlName="addressType" class="form-select">
+                                        <option value="" disabled selected>Select Address Type</option>
+                                        <option value="SHIPPING">Shipping (Main Shop)</option>
+                                        <option value="BILLING">Billing (Accounting Office)</option>
+                                        <option value="WAREHOUSE">Warehouse</option>
+                                    </select>
+                                    <div class="text-danger small"
+                                        *ngIf="editableAddressForm.get('addressType')?.touched && editableAddressForm.get('addressType')?.invalid">
+                                        <div *ngIf="editableAddressForm.get('addressType')?.errors?.['required']">Address
+                                            type is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 justify-content-end mt-3">
+                                <button class="btn btn-warning fw-bold px-4" type="button"
+                                    (click)="saveEditedAddress(i)">SAVE AND DELIVER HERE</button>
+                                <button class="btn btn-link text-primary fw-semibold" type="button"
+                                    (click)="cancelEdit()">CANCEL</button>
+                            </div>
+                        </form>
+                    </ng-template>
+
+                </div>
+
+                <!-- <button class="deliver-btn">DELIVER HERE</button> -->
+                <div class="add-new text-primary fw-semibold cursor-pointer" (click)="toggleNewAddressForm()">+ Add a new
+                    address</div>
+
+                <!-- Add New Address Form -->
+                <div *ngIf="showNewAddressForm" class="mt-3">
+                    <form [formGroup]="newAddressForm" class="edit-address-form bg-light p-3 rounded shadow-sm">
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Name</label>
+                                <input formControlName="contactPerson" class="form-control" placeholder="Full Name" />
+                                <div class="text-danger small"
+                                    *ngIf="newAddressForm.get('contactPerson')?.touched && newAddressForm.get('contactPerson')?.invalid">
+                                    <div *ngIf="newAddressForm.get('contactPerson')?.errors?.['required']">Name is required
+                                    </div>
+                                    <div *ngIf="newAddressForm.get('contactPerson')?.errors?.['minlength']">Minimum 2
+                                        characters</div>
+                                    <div *ngIf="newAddressForm.get('contactPerson')?.errors?.['maxlength']">Maximum 30
+                                        characters</div>
+                                    <div *ngIf="newAddressForm.get('contactPerson')?.errors?.['pattern']">Only letters
+                                        allowed</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Mobile Number</label>
+                                <input formControlName="contactNumber" class="form-control" placeholder="10-digit Mobile" />
+                                <div class="text-danger small"
+                                    *ngIf="newAddressForm.get('contactNumber')?.touched && newAddressForm.get('contactNumber')?.invalid">
+                                    <div *ngIf="newAddressForm.get('contactNumber')?.errors?.['required']">Mobile is
+                                        required</div>
+                                    <div *ngIf="newAddressForm.get('contactNumber')?.errors?.['pattern']">Invalid mobile
+                                        number</div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Full Address</label>
+                                <textarea formControlName="address" class="form-control"
+                                    placeholder="Building, Street, Locality"></textarea>
+                                <div class="text-danger small"
+                                    *ngIf="newAddressForm.get('address')?.touched && newAddressForm.get('address')?.invalid">
+                                    <div *ngIf="newAddressForm.get('address')?.errors?.['required']">Address is required
+                                    </div>
+                                    <div *ngIf="newAddressForm.get('address')?.errors?.['maxlength']">Max 255 characters
+                                        allowed</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">City</label>
+                                <input formControlName="city" class="form-control" placeholder="City" />
+                                <div class="text-danger small"
+                                    *ngIf="newAddressForm.get('city')?.touched && newAddressForm.get('city')?.invalid">
+                                    <div *ngIf="newAddressForm.get('city')?.errors?.['required']">City is required</div>
+                                    <div *ngIf="newAddressForm.get('city')?.errors?.['maxlength']">Max 100 characters</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">State</label>
+                                <input formControlName="state" class="form-control" placeholder="State" />
+                                <div class="text-danger small"
+                                    *ngIf="newAddressForm.get('state')?.touched && newAddressForm.get('state')?.invalid">
+                                    <div *ngIf="newAddressForm.get('state')?.errors?.['required']">State is required</div>
+                                    <div *ngIf="newAddressForm.get('state')?.errors?.['maxlength']">Max 100 characters</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Pincode</label>
+                                <input formControlName="postalCode" class="form-control" placeholder="6-digit Pincode" />
+                                <div class="text-danger small"
+                                    *ngIf="newAddressForm.get('postalCode')?.touched && newAddressForm.get('postalCode')?.invalid">
+                                    <div *ngIf="newAddressForm.get('postalCode')?.errors?.['required']">Pincode is required
+                                    </div>
+                                    <div *ngIf="newAddressForm.get('postalCode')?.errors?.['pattern']">Invalid pincode
+                                        format</div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Address Type</label>
+                                <select formControlName="addressType" class="form-select">
+                                    <option value="" disabled selected>Select Address Type</option>
+                                    <option value="SHIPPING">Shipping (Main Shop)</option>
+                                    <option value="BILLING">Billing (Accounting Office)</option>
+                                    <option value="WAREHOUSE">Warehouse</option>
+                                </select>
+                                <div class="text-danger small"
+                                    *ngIf="newAddressForm.get('addressType')?.touched && newAddressForm.get('addressType')?.invalid">
+                                    <div *ngIf="newAddressForm.get('addressType')?.errors?.['required']">Address type is
+                                        required</div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-end mt-3">
+                            <button class="btn btn-success fw-bold px-4" type="button" (click)="submitNewAddress()">SAVE
+                                ADDRESS</button>
+                            <button class="btn btn-link text-danger fw-semibold" type="button"
+                                (click)="cancelNewAddress()">CANCEL</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+            </div>
+        
+
+
+            <!-- Step 3: Order Summary -->
+            <div class="step-box">
+                <div class="step-header" (click)="proceedToNextStep(2)">
+                    <div class="step-number">2</div>
+                    <div class="step-title">ORDER SUMMARY</div>
+                </div>
+
+                <!-- Show only when step is 3 or greater -->
+                <div *ngIf="step === 2">
+                    <div class="card shadow mb-3" *ngFor="let item of cartItems">
+                        <div class="row g-0 align-items-center flex-wrap">
+
+                            <!-- Product Image -->
+                            <div class="col-md-2 col-sm-12 p-3 text-center">
+                                <img [src]="item.product.productImage" class="img-fluid rounded"
+                                    alt="{{ item.product.productName }}" style="max-height: 120px;" />
+                            </div>
+
+                            <!-- Product Details -->
+                            <div class="col-md-4 col-sm-12">
+                                <div class="card-body">
+                                    <h5 class="fw-semibold">{{ item.product.productName }}</h5>
+
+                                    <p *ngIf="item.product.stockQuantity === 0" class="text-danger fw-semibold">
+                                        Currently Not Available
+                                    </p>
+
+                                    <p class="mb-1" *ngIf="item.product.stockQuantity > 0">
+                                        <ng-container *ngIf="item.product.discount > 0; else noDiscount">
+                                            <del class="text-muted">₹{{ item.product.price }}</del>
+                                            <span class="text-success fw-bold ms-2">
+                                                ₹{{ getDiscountedPrice(item.product.price, item.product.discount) }}
+                                            </span>
+                                            <span class="badge bg-success ms-2">{{ item.product.discount }}% OFF</span>
+                                        </ng-container>
+                                        <ng-template #noDiscount>
+                                            ₹{{ item.product.price }}
+                                        </ng-template>
+                                    </p>
+
+                                    <div class="mt-2 d-flex align-items-center">
+                                        <span class="me-2">Quantity:</span>
+                                        <div class="input-group quantity-control">
+                                            <button class="btn btn-outline-secondary" type="button"
+                                                (click)="decreaseQuantity(item)"
+                                                [disabled]="item.quantity <= 1 || item.product.stockQuantity === 0">−</button>
+
+                                            <input type="number" class="form-control text-center"
+                                                [(ngModel)]="item.quantity" (ngModelChange)="onQuantityInputChange(item)"
+                                                (keydown)="allowOnlyNumbers($event)" [min]="1" [max]="10"
+                                                [disabled]="item.product.stockQuantity === 0" />
+
+                                            <button class="btn btn-outline-secondary" type="button"
+                                                (click)="increaseQuantity(item)"
+                                                [disabled]="item.quantity >= 10 || item.product.stockQuantity === 0">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Subtotal -->
+                            <div class="col-md-3 col-sm-6 text-center">
+                                <strong class="text-primary fs-5">
+                                    Subtotal: ₹{{ getItemSubtotal(item) }}
+                                </strong>
+                            </div>
+
+                            <!-- Remove Button -->
+                            <div class="col-md-3 col-sm-6 text-end pe-4">
+                                <button class="btn btn-outline-danger btn-sm" (click)="removeFromCart(item)">
+                                    <i class="fa fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Step 4: Payment Options -->
+            <div class="step-box">
+                <div class="step-header" (click)="proceedToNextStep(3)">
+                    <div class="step-number">3</div>
+                    <div class="step-title">PAYMENT OPTIONS</div>
+                </div>
+                <div *ngIf="step === 3" class="payment-options">
+                    <label><input type="radio" name="payment" value="COD" (change)="paymentMethod='COD'" /> Cash on
+                        Delivery</label>
+                    <label><input type="radio" name="payment" value="UPI" (change)="paymentMethod='UPI'" /> UPI</label>
+                    <label><input type="radio" name="payment" value="Card" (change)="paymentMethod='Card'" /> Debit/Credit
+                        Card</label>
+                    <button class="place-order-btn" (click)="placeOrder()">Place Order</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="checkout-right">
+            <div class="price-box">
+                <div class="box-title">PRICE DETAILS</div>
+                <div class="price-line">Price ({{ cartResponse?.totalQuantity }} items): <span>₹{{
+                        getCartTotalAfterDiscount() }}</span></div>
+                <div class="price-line">Delivery Charges: <span class="green"> ₹{{ cartResponse?.deliveryCharge || 0
+                        }}</span></div>
+                <!-- <div class="price-line">Protect Promise Fee: <span>₹{{ cartSummary.protectFee }}</span></div>
+        <hr /> -->
+                <div class="total-line">Total Payable: <span class="bold"> ₹{{ getFinalPriceAfterDiscount() }}</span></div>
+                <div class="savings-line green" *ngIf="getTotalSavings() > 0">Your Total Savings on this order ₹{{
+                    getTotalSavings() }}</div>
+            </div>
+            <div class="secure-note">
+                <span>✅</span> Safe and Secure Payments. Easy returns. 100% Authentic products.
+            </div>
+        </div>
+    </div>

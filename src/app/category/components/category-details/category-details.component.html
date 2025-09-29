@@ -1,0 +1,57 @@
+
+<div class="d-flex gap-2 align-items-center">
+<h2 class="font-18 medium black mb-0" (click)="goBack()">
+   <img src="assets/images/svg/Back-Icon.svg" class="cursor-pointer" height="30" width="30"  />
+      Back</h2>
+</div>
+<div class="container my-4">
+  <!-- Category Card -->
+  <div class="category-header p-4 rounded shadow bg-light mb-5 text-center">
+    <h2 class="text-primary mb-1">{{ category.categoryName }}</h2>
+    <p class="text-muted">{{ category.categoryDescription }}</p>
+    <!-- <p class="text-muted">{{ category.createdAt | date:'mediumDate' }}</p> -->
+ 
+</div>
+ <!-- No Products Message -->
+  <div *ngIf="!category.products || category.products.length === 0" class="alert alert-warning text-center" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    No products available in this category.
+  </div>
+
+
+  <!-- Product List -->
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let product of category.products">
+      <div class="card h-100 shadow product-card border-0">
+     <img
+  [src]="product.productImage"
+  class="card-img-top"
+  alt="{{ product.productName }}"
+  style="height: 250px; width: 100%; object-fit: contain; background-color: #f8f9fa; padding: 10px;"
+/>
+        <div class="card-body">
+          <h5 class="card-title">{{ product.productName }}</h5>
+          <p class="text-muted mb-1">{{ product.description }}</p>
+          <p class="mb-1"><i class="bi bi-tags"></i> <strong>Brand:</strong> {{ product.brand }}</p>
+          <p class="mb-1"><i class="bi bi-currency-rupee"></i> <strong>Price:</strong> ₹{{ product.price }}</p>
+          <p class="mb-1"><i class="bi bi-percent"></i> <strong>Discount:</strong> {{ product.discount }}%</p>
+          <p class="mb-1"><i class="bi bi-box"></i> <strong>Stock:</strong> {{ product.stockQuantity }}</p>
+          <p class="mb-1"><i class="bi bi-calendar"></i> <strong>Added:</strong> {{ product.createdAt | date:'mediumDate' }}</p>
+          <p class="mb-1"><i class="bi bi-calendar"></i> <strong>Last Update:</strong> {{ product.updatedAt | date:'mediumDate' }}</p>
+
+          <!-- Status Badge -->
+          <span
+            class="badge px-3 py-2 mt-2"
+            [ngClass]="{
+              'bg-success': product.status === 'ACTIVE',
+              'bg-danger': product.status === 'INACTIVE',
+              'bg-secondary': product.status === 'OUT_OF_STOCK'
+            }"
+          >
+            {{ product.status.replaceAll('_', ' ') }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

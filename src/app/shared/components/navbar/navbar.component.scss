@@ -1,0 +1,30 @@
+.navbar-custom {
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo-img {
+  height: 60px;
+  width: auto;
+}
+
+// .search-bar {
+//   max-width: 500px;
+//   width: 100%;
+// }
+
+.iconBackground {
+  background-color: #f5f5f5;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.cart-container i,
+.iconBackground i {
+  color: #4F46BB;
+}
+
+.badge {
+  font-size: 0.75rem;
+}

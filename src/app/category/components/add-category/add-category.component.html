@@ -1,0 +1,51 @@
+<div class="d-flex gap-2 align-items-center">
+    <h2 class="font-18 medium black mb-0" (click)="goBack()">
+        <img src="assets/images/svg/Back-Icon.svg" class="cursor-pointer" height="30" width="30" />
+        Back
+    </h2>
+</div>
+
+<div class="container my-5">
+    <div class="card shadow-lg p-4 rounded-4">
+        <h3 class="text-center text-primary mb-4">{{ mode === 'add' ? 'Add New Category' : 'Update Category' }}</h3>
+
+        <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+                <label class="form-label">Category Name</label>
+                <input type="text" class="form-control" formControlName="categoryName"
+                    [ngClass]="{ 'is-invalid': f['categoryName'].invalid && isSubmitted }" />
+                <div class="invalid-feedback" *ngIf="f['categoryName'].invalid && isSubmitted">
+                    Category name is required and must be at least 3 characters.
+                </div>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label">Category Description</label>
+                <textarea class="form-control" rows="3" formControlName="categoryDescription"
+                    [ngClass]="{ 'is-invalid': f['categoryDescription'].invalid && isSubmitted }"></textarea>
+                <div class="invalid-feedback" *ngIf="f['categoryDescription'].invalid && isSubmitted">
+                    Description is required and must be at least 10 characters.
+                </div>
+            </div>
+            <!-- Category Image Upload -->
+
+            <!-- Show image upload only when mode is 'add' -->
+                <div class="mb-3" *ngIf="mode === 'add'">
+                    <label class="form-label">Category Image</label>
+                    <input type="file" class="form-control" (change)="onImageSelected($event)" />
+                    <div *ngIf="selectedImageName" class="form-text">Selected: {{ selectedImageName }}</div>
+                    <div class="text-danger mt-1" *ngIf="imageError">{{ imageError }}</div>
+                </div>
+
+
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success px-4 py-2">
+                        <i class="bi bi-plus-circle me-2"></i> {{ mode === 'add' ? 'Add Category' : 'Update Category' }}
+                    </button>
+                </div>
+        </form>
+        <!-- ✅ Popup Component -->
+        <app-pop [show]="showPopup" [message]="popMessage" (closed)="onPopupClose()"></app-pop>
+    </div>

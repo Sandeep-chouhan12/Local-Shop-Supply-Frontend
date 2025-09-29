@@ -1,0 +1,17 @@
+<h2 mat-dialog-title class="title">Cancel Order</h2>
+
+<mat-dialog-content class="content">
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Reason for cancellation</mat-label>
+    <textarea matInput [(ngModel)]="reason" placeholder="Type your reason here..." rows="3"></textarea>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="actions">
+  <button mat-stroked-button color="primary" mat-dialog-close>
+    Close
+  </button>
+  <button mat-flat-button color="warn" [disabled]="!reason" [mat-dialog-close]="reason">
+    Submit
+  </button>
+</mat-dialog-actions>

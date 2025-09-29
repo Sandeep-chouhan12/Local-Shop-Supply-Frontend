@@ -1,0 +1,28 @@
+ <div class="d-flex flex-column gap-3 h-100">
+  
+  <!--  <div class="d-flex justify-content-end">
+        <button class="primary-button p-8-12  d-flex align-items-center gap-2" [routerLink]="'/user/add'">
+            <div class="plus_icon">
+                <img src="assets/images/svg/plus-icon.svg" height="12" width="12">
+            </div>
+            Create User
+        </button>
+
+    </div> -->
+    <!-- Table -->
+    <app-dynamic-table 
+    [config]="agencyTableConfig"
+      [onUpdateShopStatus]="updateShopStatus.bind(this)"
+      [onDeleteShop]="deleteUser.bind(this)"
+      [onUpdateShopBlockStatus]="updateShopBlockStatus.bind(this)"
+      [onSearchShops]="getSearchedShops.bind(this)"
+      [onFilterShops]="getFilteredShops.bind(this)"
+      [pageSize]="pageSize"
+      [totalElements]="totalElements"
+      (pageEvent)="onPageChange($event)"
+    ></app-dynamic-table>
+
+
+    <app-pop [show]="showPop" [message]="popMessage" (closed)="showPop = false">
+    </app-pop>
+</div>

@@ -1,0 +1,27 @@
+<section class="trending-section">
+  <h3 class="section-title">Trending Products</h3>
+  <div class="product-grid">
+    <div class="product-card" *ngFor="let product of products">
+      <div class="badge" *ngIf="product.discount">{{ product.discount }}</div>
+      <div class="wishlist">
+        <i class="fa fa-heart-o"></i>
+      </div>
+      <img [src]="product.image" alt="product" />
+      <h4>{{ product.name }}</h4>
+      <div class="unit-rating">
+        <span>1 UNIT</span>
+        <span class="star">★</span>
+        <span class="rating">{{ product.rating }}</span>
+      </div>
+      <div class="price">${{ product.price }}</div>
+      <div class="actions">
+        <div class="quantity">
+          <button (click)="decrement(product)">−</button>
+          <span>{{ product.quantity }}</span>
+          <button (click)="increment(product)">+</button>
+        </div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>

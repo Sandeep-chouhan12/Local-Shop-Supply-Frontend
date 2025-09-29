@@ -1,0 +1,19 @@
+
+ <div class="modal fade show" tabindex="-1" [ngClass]="{'d-block': showOtpModal}" role="dialog">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <h5 class="mb-3">Enter OTP sent to user's email</h5>
+      <input [(ngModel)]="enteredOtp" class="form-control mb-3" placeholder="Enter OTP" />
+      <div class="d-flex justify-content-end gap-2">
+        <button class="btn btn-secondary" (click)="showOtpModal = false">Cancel</button>
+        <button class="btn btn-primary" (click)="verifyOtpAndDeliver(enteredOtp)">Verify & Deliver</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+ <app-dynamic-table [config]="agencyTableConfig"
+        [onUpdateOrderStatus]="onUpdateOrderStatus.bind(this)"
+        [onFilterOrders]="onFilterOrders.bind(this)">
+     
+        ></app-dynamic-table>

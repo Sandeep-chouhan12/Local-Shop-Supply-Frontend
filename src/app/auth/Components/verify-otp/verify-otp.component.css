@@ -1,0 +1,63 @@
+.otp-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: url('/images/Background/background-pattern.jpg') no-repeat center center/cover;
+    font-family: 'Poppins', sans-serif;
+    padding: 20px;
+  }
+  
+  .otp-card {
+    background-color: #fff;
+    padding: 35px 30px;
+    border-radius: 16px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease-in-out;
+  }
+  
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #222;
+  }
+  
+  .text-muted {
+    color: #6c757d !important;
+  }
+  
+  .form-label {
+    font-weight: 500;
+    color: #444;
+    font-size: 14px;
+  }
+  
+  .form-control {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    font-size: 14px;
+    transition: border 0.2s;
+  }
+  
+  .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+  }
+  
+  .btn-primary {
+    background-color: #007bff;
+    border: none;
+    padding: 10px;
+    font-weight: 500;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: background-color 0.3s;
+  }
+  
+  .btn-primary:hover {
+    background-color: #0056b3;
+  }
+  

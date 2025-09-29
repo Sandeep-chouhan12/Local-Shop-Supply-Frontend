@@ -1,0 +1,19 @@
+<div class="auth-wrapper d-flex justify-content-center align-items-center min-vh-100" style="background: url('/images/Background/background-pattern.jpg') no-repeat center center / cover;">
+    <div class="auth-card p-4 shadow-lg rounded bg-white" style="max-width: 500px; width: 100%;">
+      <h2 class="text-center mb-2">Verify Email</h2>
+      <p class="text-center text-muted mb-4">Enter the OTP sent to your email to continue</p>
+  
+      <form [formGroup]="verifyEmailForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" formControlName="email" placeholder="you@example.com" />
+          <small class="text-danger" *ngIf="verifyEmailForm.get('email')?.invalid && verifyEmailForm.get('email')?.touched">
+            {{ getErrorMessage('email') }}
+          </small>
+        </div>
+        
+        <button type="submit" class="btn btn-primary w-100">Verify & Continue</button>
+      </form>
+    </div>
+  </div>
+  

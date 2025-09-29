@@ -1,0 +1,104 @@
+<div class="container mt-5">
+  <div class="card shadow-lg p-4 rounded-4">
+    <!-- <h3 class="mb-4 text-center">Add New Product</h3> -->
+    <h3 class="text-center text-primary mb-4">{{ mode === 'add' ? 'Add New Product' : 'Update Product' }}</h3>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label for="productName" class="form-label">Product Name</label>
+          <input type="text" id="productName" class="form-control" formControlName="productName">
+          <div *ngIf="productForm.get('productName')?.touched && productForm.get('productName')?.invalid"
+            class="text-danger">
+            Product Name is required
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="brand" class="form-label">Brand</label>
+          <input type="text" id="brand" class="form-control" formControlName="brand">
+          <div *ngIf="productForm.get('brand')?.touched && productForm.get('brand')?.invalid" class="text-danger">
+            Brand is required
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="price" class="form-label">Price</label>
+          <input type="number" id="price" class="form-control" formControlName="price">
+          <div *ngIf="productForm.get('price')?.touched && productForm.get('price')?.invalid" class="text-danger">
+            Price must be a positive number
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="stockQuantity" class="form-label">Stock Quantity</label>
+          <input type="number" id="stockQuantity" class="form-control" formControlName="stockQuantity">
+          <div *ngIf="productForm.get('stockQuantity')?.touched && productForm.get('stockQuantity')?.invalid"
+            class="text-danger">
+            Quantity must be a positive number
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="discount" class="form-label">Discount (%)</label>
+          <input type="number" id="discount" class="form-control" formControlName="discount">
+          <div *ngIf="productForm.get('discount')?.touched && productForm.get('discount')?.invalid" class="text-danger">
+            Discount must be between 0 and 100
+          </div>
+        </div>
+
+        <div class="col-md-6 position-relative">
+          <label for="categoryName" class="form-label">Category</label>
+          <div class="position-relative">
+            <select id="categoryName" class="form-control pe-5" formControlName="categoryName"
+              style="appearance: none;">
+              <option value="">
+                {{ mode === 'add' ? 'Select Category' : productForm.get('categoryName')?.value || 'Select Category' }}
+              </option>
+              <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+            </select>
+            <!-- Dropdown arrow icon (SVG) -->
+            <span style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M1.5 5.5l6 6 6-6" stroke="#888" stroke-width="2" fill="none" stroke-linecap="round" />
+              </svg>
+            </span>
+          </div>
+          <div *ngIf="productForm.get('categoryName')?.touched && productForm.get('categoryName')?.invalid"
+            class="text-danger">
+            Category is required
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" rows="3" class="form-control" formControlName="description"></textarea>
+          <div *ngIf="productForm.get('description')?.touched && productForm.get('description')?.invalid"
+            class="text-danger">
+            Description is required
+          </div>
+        </div>
+
+        <div class="col-md-12" *ngIf="mode === 'add'">
+          <label for="productImage" class="form-label">Product Image</label>
+          <input type="file" id="productImage" class="form-control" (change)="onFileChange($event)">
+          <div *ngIf="imageError" class="text-danger mt-1">{{ imageError }}</div>
+        </div>
+
+        <!-- <div class="col-12 text-center mt-4">
+          <button type="submit" class="btn btn-primary px-4" [disabled]="productForm.invalid">Add Product</button>
+        </div> -->
+        <div class="col-12 text-center mt-4">
+          <button type="submit" class="btn btn-primary px-4" [disabled]="productForm.invalid">
+            <i class="bi" [ngClass]="mode === 'add' ? 'bi-plus-circle' : 'bi-arrow-repeat'"></i>
+            {{ mode === 'add' ? 'Add Product' : 'Update Product' }}
+          </button>
+        </div>
+
+
+      </div>
+    </form>
+  </div>
+</div>
+<app-pop [show]="showPopup" [message]="popMessage" (closed)="onPopupClose()"></app-pop>

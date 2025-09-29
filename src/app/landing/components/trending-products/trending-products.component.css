@@ -1,0 +1,92 @@
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    padding: 1rem;
+  }
+  
+  .product-card {
+    background: #fcefee;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    position: relative;
+    text-align: center;
+  } 
+  
+
+  
+  .product-card img {
+    width: 200px;
+    height: auto;
+    margin-bottom: 12px;
+  }
+  
+  .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #72e128;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+  
+  .wishlist {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 1.2rem;
+    color: #666;
+    cursor: pointer;
+  }
+  
+  .unit-rating {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    color: #888;
+  }
+  
+  .unit-rating .star {
+    color: #fbbf24;
+  }
+  
+  .price {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin: 8px 0;
+  }
+  
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .quantity {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .quantity button {
+    width: 24px;
+    height: 24px;
+    background: #eee;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+  }
+  
+  .add-to-cart {
+    background: transparent;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+  }
+  

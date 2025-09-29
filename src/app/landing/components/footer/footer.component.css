@@ -1,0 +1,8 @@
+.main-logo img {
+  max-height: 80px;        /* You can change this to any desired value */
+  max-width: 100%; 
+  height: auto;
+  width: 250px;
+  display: block;
+
+}

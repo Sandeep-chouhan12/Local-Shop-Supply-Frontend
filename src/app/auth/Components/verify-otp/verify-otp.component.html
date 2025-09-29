@@ -1,0 +1,38 @@
+<div class="otp-wrapper">
+    <div class="otp-card shadow">
+      <h2 class="text-center mb-3">Verify OTP</h2>
+      <p class="text-center text-muted mb-4">Enter the OTP sent to your email</p>
+  
+      <form [formGroup]="otpForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="otp" class="form-label">OTP</label>
+          <input
+            type="text"
+            id="otp"
+            class="form-control"
+            formControlName="otp"
+            placeholder="Enter OTP"
+          />
+          <small class="text-danger" *ngIf="otpForm.get('otp')?.invalid && otpForm.get('otp')?.touched">
+            Otp is required.
+          </small>
+        </div>
+  
+        
+        <div class="text-center mt-3">
+          <!-- ✅ this prevents form submission -->
+          <button 
+            type="button"  
+            class="btn btn-link p-0" 
+            [disabled]="!canResend" 
+            (click)="resendOtp()"
+          >
+            Resend OTP <span *ngIf="!canResend">({{ countdown }}s)</span>
+          </button>
+        </div>
+  
+        <button type="submit" class="btn btn-primary w-100">Verify</button>
+      </form>
+    </div>
+  </div>
+  

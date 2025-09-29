@@ -1,0 +1,43 @@
+<div class="top-discount-section container-fluid px-5">
+  <h2 class="section-title">🔥 Top 10 Discount Products</h2>
+  <p class="section-subtitle">Grab the hottest deals before they vanish!</p>
+
+  <div *ngIf="sortedProducts.length > 0; else noProducts" class="row g-4">
+    <div
+      *ngFor="let product of sortedProducts | slice:0:10"
+      class="col-12 col-sm-6 col-md-4 col-lg-3"
+      (click)="viewProduct(product.id)"
+    >
+      <div class="product-card h-100 shadow-sm rounded p-3 position-relative">
+        <div class="image-container position-relative">
+          <img [src]="product.productImage" alt="{{ product.productName }}" class="img-fluid rounded" />
+          <span class="badge bg-danger text-white position-absolute top-0 start-0 m-2">
+            {{ product.discount }}% OFF
+          </span>
+          <div *ngIf="product.status === 'OUT_OF_STOCK'" class="out-of-stock-overlay">
+            Currently Not Available
+          </div>
+        </div>
+
+        <div class="product-info mt-3">
+          <h5 class="fw-semibold">{{ product.productName }}</h5>
+          <p class="text-muted small">{{ product.description }}</p>
+          <div class="rating mb-2">
+            <ng-container *ngFor="let star of [1,2,3,4,5]">
+              <i [class]="getStarClass(product?.avgRating || 0, star)"></i>
+            </ng-container>
+            <span class="ms-1 text-muted small">({{ product.review?.length || 0 }})</span>
+          </div>
+          <div class="price-section">
+            <span class="fw-bold text-success">₹{{ (product.price * (1 - product.discount / 100)) | number:'1.0-2' }}</span>
+            <span class="text-muted text-decoration-line-through ms-2">₹{{ product.price | number:'1.0-0' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #noProducts>
+  <p class="text-center text-muted">No products available.</p>
+</ng-template>

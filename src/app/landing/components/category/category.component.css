@@ -1,0 +1,85 @@
+/* --- Category Carousel Improvements --- */
+.category-carousel .swiper-wrapper {
+  display: flex;
+  gap: 24px; /* Adjust gap as needed */
+  padding: 10px 0;
+}
+
+.category-carousel .category-item {
+  width: 180px; /* Fixed width for equal size */
+  min-width: 180px;
+  max-width: 180px;
+  height: 240px; /* Fixed height for equal size */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(145deg, #f0faff, #ffffff);
+  border: 1px solid #e0f2f7;
+  border-radius: 20px;
+  text-align: center;
+  padding: 32px 16px 24px;
+  margin: 0; /* Remove vertical margin, use gap instead */
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0px 5px 18px rgba(0, 0, 0, 0.03);
+}
+
+.category-carousel .category-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.category-icon-wrapper {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 12px auto;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  border: 2px solid #eaeaea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-icon {
+  max-width: 60%;
+  max-height: 60%;
+  object-fit: contain;
+}
+
+.category-title {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.2;
+  color: #222;
+  margin-top: 12px;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Swiper navigation buttons (optional, for style consistency) */
+.swiper-prev,
+.swiper-next {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 22px;
+  line-height: 40px;
+  background: #f1f1f1;
+  color: #222;
+  border: none;
+  transition: all 0.3s;
+}
+
+.swiper-prev:hover,
+.swiper-next:hover {
+  background: #ffc43f;
+  color: #fff;
+}.category-item {
+  cursor: pointer;
+}

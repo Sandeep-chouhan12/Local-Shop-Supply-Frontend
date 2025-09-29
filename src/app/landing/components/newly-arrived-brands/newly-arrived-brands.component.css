@@ -1,0 +1,39 @@
+/* brand carousel */
+.brand-carousel .brand-item {
+    background:  #eef8e7;
+    border: 1px solid #FBFBFB;
+    box-shadow: 0px 5px 22px rgba(0, 0, 0, 0.04);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .brand-carousel .brand-item img {
+    width: 100%;
+    border-radius: 12px;
+  }
+  .brand-carousel .brand-item .brand-details {
+    margin-left: 15px;
+  }
+  .brand-carousel .brand-item .brand-title {
+    margin: 0;
+  }
+
+.brand-carousel{
+    width: 100%;
+    overflow: hidden;
+}
+.swiper-wrapper {
+      display: flex; 
+    }
+  
+.swiper-slide {
+      width: auto; 
+      flex-shrink: 0;
+    }
+.brand-item {
+  min-width: 300px;
+}
+
+.card img {
+  max-height: 120px;
+  object-fit: contain;
+}

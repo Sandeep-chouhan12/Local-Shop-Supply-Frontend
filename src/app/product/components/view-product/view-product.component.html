@@ -1,0 +1,109 @@
+<div class="d-flex gap-2 align-items-center">
+    <h2 class="font-18 medium black mb-0" (click)="goBack()">
+        <img src="assets/images/svg/Back-Icon.svg" class="cursor-pointer" height="30" width="30" />
+        Back
+    </h2>
+</div>
+<div class="container my-5 product-bg">
+    <div class="row g-4">
+        <!-- Main Image and Buttons -->
+        <div class="col-md-5 offset-md-1 d-flex flex-column align-items-center">
+            <div class="position-relative main-image-container mb-4 glass-card">
+                <img [src]="product.productImage" alt="{{ product.productName }}"
+                    class="img-fluid rounded main-product-image shadow-lg" />
+                <div class="badge bg-gradient position-absolute top-0 start-0 m-2 shadow">
+                    {{ product.discount }}% OFF
+                </div>
+                <div *ngIf="product.status === 'OUT_OF_STOCK'" class="out-of-stock-overlay">
+                    Currently Not Available
+                </div>
+                <!-- <button class="wishlist-btn position-absolute top-0 end-0 m-2" title="Add to Wishlist">
+          <span [class.filled]="isWishlisted">&#10084;</span>
+        </button> -->
+            </div>
+            <div class="d-flex gap-3 w-100 justify-content-center mb-3">
+                <ng-container *ngIf="product.status !== 'OUT_OF_STOCK'">
+                <ng-container *ngIf="!isInCart; else goToCartBtn">
+                    <button class="btn btn-warning btn-lg fw-bold add-to-cart-btn w-50 animate-btn"
+                        (click)="addToCart()">
+                        <i class="fa fa-cart-plus"></i> ADD TO CART
+                    </button>
+                </ng-container>
+
+                <ng-template #goToCartBtn>
+                    <button class="btn btn-outline-primary btn-lg fw-bold w-50 animate-btn" (click)="goToCart()">
+                        <i class="fa fa-shopping-cart"></i> GO TO CART
+                    </button>
+                </ng-template>
+
+                <!-- <button class="btn btn-danger btn-lg fw-bold buy-now-btn w-50 animate-btn" (click)="buyNow()">
+                    <i class="fa fa-bolt"></i> BUY NOW
+                </button> -->
+                </ng-container>
+            </div>
+
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-6">
+            <div class="product-details-card glass-card p-4 shadow">
+                <h2 class="fw-bold mb-2">{{ product.productName }}</h2>
+                <div class="mb-2 text-success fw-semibold fs-5">Special price</div>
+                <div class="d-flex align-items-end mb-2">
+                    <span class="fs-1 fw-bold text-primary me-2">
+                        ₹{{ (product.price * (1 - product.discount / 100)) | number:'1.0-2' }}
+                    </span>
+                    <span class="text-muted text-decoration-line-through me-2 fs-5">
+                        ₹{{ product.price | number:'1.0-0' }}
+                    </span>
+                    <span class="text-success fw-semibold fs-5">{{ product.discount }}% off</span>
+                </div>
+                <div class="mb-3 d-flex align-items-center">
+                    <ng-container *ngFor="let star of [1,2,3,4,5]">
+                        <i [class]="getStarClass(product?.avgRating || 0, star)"></i>
+                    </ng-container>
+                    <span class="review-count ms-2">({{ product.review?.length || 0 }} reviews)</span>
+                </div>
+                <p class="description mb-3 text-secondary fs-5">{{ product.description }}</p>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <span class="badge bg-info text-dark px-3 py-2 fs-6">Brand: {{ product.brand }}</span>
+                    <!-- <span class="badge bg-light text-dark px-3 py-2 fs-6">Category: {{ product.  categoryName }}</span> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="row mt-5">
+        <div class="col-md-8 offset-md-2">
+            <h4 class="mb-4 text-primary fw-bold">Product Reviews</h4>
+            <div *ngIf="product.review?.length; else noReviews">
+                <div *ngFor="let review of product.review" class="review-card mb-4 p-4 rounded-4 shadow glass-card">
+                    <div class="d-flex align-items-center mb-2">
+                        <div class="avatar me-3">
+                            <span>{{ review.shopName.charAt(0) | uppercase }}</span>
+                        </div>
+                        <div>
+                            <span class="fw-bold fs-5">{{ review.shopName }}</span>
+                            <span class="text-muted small ms-2">{{ review.reviewDate | date:'mediumDate' }}</span>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <ng-container *ngFor="let star of [1,2,3,4,5]">
+                            <i class="fa star-animate" [ngClass]="{
+                   'fa-star': review.rating >= star,
+                   'fa-star-half-o': review.rating >= star - 0.5 && review.rating < star,
+                   'fa-star-o': review.rating < star - 0.5
+                 }"></i>
+                        </ng-container>
+                        <span class="ms-2 text-success">{{ review.rating }}/5</span>
+                    </div>
+                    <div class="fs-5 text-secondary">{{ review.comment }}</div>
+                </div>
+            </div>
+            <ng-template #noReviews>
+                <div class="text-muted text-center fs-5">No reviews yet. Be the first to review!</div>
+            </ng-template>
+        </div>
+    </div>
+</div>

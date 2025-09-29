@@ -1,0 +1,100 @@
+<div class="d-flex gap-2 align-items-center">
+<h2 class="font-18 medium black mb-0" (click)="goBack()">
+   <img src="assets/images/svg/Back-Icon.svg" class="cursor-pointer" height="30" width="30"  />
+      Back</h2>
+</div>
+<div class="container py-5">
+  <div class="card shadow-lg rounded-5 border-0 overflow-hidden">
+    <div class="row g-0">
+
+      <!-- Left profile panel -->
+      <div class="col-md-4 bg-light d-flex flex-column align-items-center justify-content-center p-5"
+        style="background: linear-gradient(135deg, #f0f4ff, #d9e4ff);"> <img
+          [src]="deliveryPerson.profileImage || 'assets/images/default-user.png'"
+          class="rounded-circle shadow mb-3 border border-3 border-light"
+          style="width: 160px; height: 160px; object-fit: cover;" />
+
+        <h3 class="fw-semibold mb-1">{{ deliveryPerson.name }}</h3>
+        <p class="text-muted small mb-2">{{ deliveryPerson.email }}</p>
+        <p class="text-muted small">Joined: {{ deliveryPerson.createdAt | date:'mediumDate' }}</p>
+        <span class="badge rounded-pill" [ngClass]="deliveryPerson.isAvailable ? 'bg-success' : 'bg-danger'">
+          {{ deliveryPerson.isAvailable ? 'Available' : 'Not Available' }}
+        </span>
+      </div>
+
+      <!-- Right details panel -->
+      <div class="col-md-8 p-5">
+        <h4 class="mb-4 text-primary">Personal Details</h4>
+        <div class="row g-3">
+          <div class="col-md-6"><strong>Email:</strong> {{ deliveryPerson.email }}</div>
+          <div class="col-md-6"><strong>Mobile:</strong> {{ deliveryPerson.mobile }}</div>
+          <div class="col-md-6"><strong>Gender:</strong> {{ deliveryPerson.gender }}</div>
+          <div class="col-md-6"><strong>DOB:</strong> {{ deliveryPerson.dateOfBirth }}</div>
+          <div class="col-md-6"><strong>Address:</strong> {{ deliveryPerson.address }}</div>
+          <div class="col-md-6"><strong>City:</strong> {{ deliveryPerson.city }}</div>
+          <div class="col-md-6"><strong>State:</strong> {{ deliveryPerson.state }}</div>
+          <div class="col-md-6"><strong>Pincode:</strong> {{ deliveryPerson.pincode }}</div>
+          <div class="col-md-6"><strong>Status:</strong> {{ deliveryPerson.status }}</div>
+          <div class="col-md-6"><strong>Blocked:</strong> {{ deliveryPerson.isBlock ? 'Yes' : 'No' }}</div>
+          <!-- <div class="col-md-6"><strong>AadhaarCard:</strong> {{ deliveryPerson.aadhaarCard}}</div>
+          <div class="col-md-6"><strong>PanCard:</strong> {{ deliveryPerson.panCard}}</div> -->
+          <div class="col-md-6">
+            <strong>Aadhaar Card:</strong>
+            <a [href]="deliveryPerson.aadhaarCard" target="_blank" *ngIf="deliveryPerson.aadhaarCard">
+              <i class="bi bi-file-earmark-text" style="font-size: 1.5rem;" title="View Aadhaar Card"></i>
+            </a>
+            <span *ngIf="!deliveryPerson.aadhaarCard">Not uploaded</span>
+          </div>
+
+          <div class="col-md-6">
+            <strong>PAN Card:</strong>
+            <a [href]="deliveryPerson.panCard" target="_blank" *ngIf="deliveryPerson.panCard">
+              <i class="bi bi-file-earmark-text" style="font-size: 1.5rem;" title="View PAN Card"></i>
+            </a>
+            <span *ngIf="!deliveryPerson.panCard">Not uploaded</span>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- Vehicle Info -->
+        <h5 class="text-secondary mb-3">🚚 Vehicle Details</h5>
+        <div *ngIf="deliveryPerson.vehicleDetails; else noVehicle" class="mb-4">
+          <p><strong>Vehicle Type:</strong> {{ deliveryPerson.vehicleDetails.vehicleType }}</p>
+          <p>
+            <strong>Vehicle RC:</strong>
+            <a [href]="deliveryPerson.vehicleDetails.vehicleRc" target="_blank"
+              *ngIf="deliveryPerson.vehicleDetails?.vehicleRc">
+              <i class="bi bi-file-earmark-text" style="font-size: 1.5rem;"></i>
+            </a>
+          </p>
+
+          <p>
+            <strong>License:</strong>
+            <a [href]="deliveryPerson.vehicleDetails.drivingLicense" target="_blank"
+              *ngIf="deliveryPerson.vehicleDetails?.drivingLicense">
+              <i class="bi bi-file-earmark-text" style="font-size: 1.5rem;"></i>
+            </a>
+          </p>
+
+          <!-- <p><strong>Vehicle Rc:</strong> {{ deliveryPerson.vehicleDetails.vehicleRc }}</p>
+          <p><strong>License :</strong> {{ deliveryPerson.vehicleDetails.drivingLicense }}</p> -->
+        </div>
+        <ng-template #noVehicle>
+          <p class="text-muted">No vehicle details available.</p>
+        </ng-template>
+
+        <!-- Bank Info -->
+        <h5 class="text-secondary mb-3">🏦 Bank Details</h5>
+        <div *ngIf="deliveryPerson.bankDetails; else noBank">
+          <p><strong>Account No:</strong> {{ deliveryPerson.bankDetails.bankAccountNumber }}</p>
+          <p><strong>IFSC:</strong> {{ deliveryPerson.bankDetails.ifscCode }}</p>
+          <p><strong>UPI ID:</strong> {{ deliveryPerson.bankDetails.upiId }}</p>
+        </div>
+        <ng-template #noBank>
+          <p class="text-muted">No bank details available.</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,599 @@
+<div class="d-flex gap-2 align-items-center">
+<h2 class="font-18 medium black mb-0" (click)="goBack()">
+   <img src="assets/images/svg/Back-Icon.svg" class="cursor-pointer" height="30" width="30"  />
+      Back</h2>
+</div>
+
+<form *ngIf="profileForm" [formGroup]="profileForm" (ngSubmit)="onSubmit()"
+    class="container bg-light rounded p-4 shadow-lg">
+    <!-- PROFILE IMAGE UPLOAD -->
+    <div class="text-center mb-4">
+        <div class="position-relative d-inline-block mb-3">
+            <img [src]="profileImageUrl" alt="Profile Image" class="rounded-circle shadow" width="120" height="120"
+                style="object-fit: cover; border: 4px solid #ccc;" />
+
+            <!-- Edit Icon -->
+            <label for="profileImageInput"
+                class="position-absolute bottom-0 end-0 bg-primary text-white rounded-circle p-1"
+                style="cursor: pointer;">
+                <i class="bi bi-pencil-fill"></i>
+            </label>
+            <input type="file" id="profileImageInput" hidden (change)="onFileChange($event, 'profileImage')" />
+        </div>
+        <h5 class="mt-3 fw-bold">{{ profileForm.get('name')?.value }}</h5>
+    </div>
+
+
+    <!-- Hidden File Input -->
+
+
+    <!-- Basic Info -->
+    <div class="border bg-white rounded p-3 mb-4 shadow-sm">
+        <h5 class="text-primary mb-3">Basic Information</h5>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" class="form-control" formControlName="name">
+                    <div *ngIf="profileForm.get('name')?.invalid && profileForm.get('name')?.touched"
+                        class="text-danger small">
+                        <div *ngIf="profileForm.get('name')?.errors?.['required']">Name is required.</div>
+                        <div *ngIf="profileForm.get('name')?.errors?.['minlength']">Minimum 2 characters required.</div>
+                        <div *ngIf="profileForm.get('name')?.errors?.['maxlength']">Maximum 30 characters allowed.</div>
+                        <div *ngIf="profileForm.get('name')?.errors?.['pattern']">Only alphabets and spaces allowed.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" formControlName="email">
+                    <div *ngIf="profileForm.get('email')?.invalid && profileForm.get('email')?.touched"
+                        class="text-danger small">
+                        <div *ngIf="profileForm.get('email')?.errors?.['required']">Email is required.</div>
+                        <div *ngIf="profileForm.get('email')?.errors?.['pattern']">Invalid email format.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label for="mobile">Mobile</label>
+                    <input type="text" id="mobile" class="form-control" formControlName="mobile">
+                    <div *ngIf="profileForm.get('mobile')?.invalid && profileForm.get('mobile')?.touched"
+                        class="text-danger small">
+                        <div *ngIf="profileForm.get('mobile')?.errors?.['required']">Mobile number is required.</div>
+                        <div *ngIf="profileForm.get('mobile')?.errors?.['pattern']">Invalid Indian mobile number.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHOP Section -->
+    <div *ngIf="role === 'SHOP'" class="border bg-white rounded p-3 mb-4 shadow-sm">
+        <h5 class="text-success mb-3">Shop Details</h5>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="shopName">Shop Name</label>
+                    <input type="text" id="shopName" class="form-control" formControlName="shopName">
+                    <div *ngIf="profileForm.get('shopName')?.invalid && profileForm.get('shopName')?.touched"
+                        class="text-danger small">
+                        <div *ngIf="profileForm.get('shopName')?.errors?.['required']">Shop Name is required.</div>
+                        <div *ngIf="profileForm.get('shopName')?.errors?.['minlength']">Minimum 3 characters required.
+                        </div>
+                        <div *ngIf="profileForm.get('shopName')?.errors?.['maxlength']">Maximum 50 characters allowed.
+                        </div>
+                        <div *ngIf="profileForm.get('shopName')?.errors?.['pattern']">Invalid characters used.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Shop License </label><br>
+                <a [href]="profileForm.get('businessLicenseNumber')?.value" target="_blank"
+                    *ngIf="profileForm.get('businessLicenseNumber')?.value" class="d-inline-block me-3 mt-1">
+                    <img [src]="profileForm.get('businessLicenseNumber')?.value" alt="Vehicle RC"
+                        style="height: 60px; border: 1px solid #ccc;">
+                </a>
+
+                <!-- Edit Icon -->
+                <label for="licenseInput" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-pencil-fill"></i> Upload New
+                </label>
+                <input type="file" id="licenseInput" hidden (change)="onFileChange($event, 'licenseDocument')" />
+            </div>
+        </div>
+
+        <!-- Address Navigator -->
+        <div formArrayName="address" *ngIf="addressFormArray?.length">
+            <div [formGroup]="currentAddressGroup" class="bg-light rounded p-3 mt-4 shadow-sm">
+                <h6 class="text-secondary mb-3">Delivery Address</h6>
+                <div class="row g-3">
+
+                    <!-- Contact Person -->
+                    <div class="col-md-4">
+                        <label class="form-label">Contact Person</label>
+                        <input class="form-control" formControlName="contactPerson" />
+                        <div class="text-danger small"
+                            *ngIf="currentAddressGroup.get('contactPerson')?.touched && currentAddressGroup.get('contactPerson')?.invalid">
+                            <div *ngIf="currentAddressGroup.get('contactPerson')?.errors?.['required']">Contact person
+                                is required.</div>
+                            <div *ngIf="currentAddressGroup.get('contactPerson')?.errors?.['minlength']">Minimum 2
+                                characters required.</div>
+                            <div *ngIf="currentAddressGroup.get('contactPerson')?.errors?.['maxlength']">Maximum 30
+                                characters allowed.</div>
+                            <div *ngIf="currentAddressGroup.get('contactPerson')?.errors?.['pattern']">Only letters and
+                                spaces are allowed.</div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Number -->
+                    <div class="col-md-4">
+                        <label class="form-label">Contact Number</label>
+                        <input class="form-control" formControlName="contactNumber" />
+                        <div class="text-danger small"
+                            *ngIf="currentAddressGroup.get('contactNumber')?.touched && currentAddressGroup.get('contactNumber')?.invalid">
+                            <div *ngIf="currentAddressGroup.get('contactNumber')?.errors?.['required']">Contact number
+                                is required.</div>
+                            <div *ngIf="currentAddressGroup.get('contactNumber')?.errors?.['pattern']">Invalid contact
+                                number format.</div>
+                        </div>
+                    </div>
+
+                    <!-- Address Type -->
+                    <div class="col-md-4">
+                        <label class="form-label">Address Type</label>
+                        <select class="form-select" formControlName="addressType">
+                            <option value="">Select Address Type</option>
+                            <option value="SHIPPING">Shipping (Main Shop)</option>
+                            <option value="BILLING">Billing (Accounting Office)</option>
+                            <option value="WAREHOUSE">Warehouse</option>
+                        </select>
+                        <div class="text-danger small"
+                            *ngIf="currentAddressGroup.get('addressType')?.touched && currentAddressGroup.get('addressType')?.invalid">
+                            <div *ngIf="currentAddressGroup.get('addressType')?.errors?.['required']">Address type is
+                                required.</div>
+                        </div>
+                    </div>
+
+                    <!-- Full Address -->
+                    <div class="col-md-12">
+                        <label class="form-label">Full Address</label>
+                        <input class="form-control" formControlName="address" />
+                        <div class="text-danger small"
+                            *ngIf="currentAddressGroup.get('address')?.touched && currentAddressGroup.get('address')?.invalid">
+                            <div *ngIf="currentAddressGroup.get('address')?.errors?.['required']">Address is required.
+                            </div>
+                            <div *ngIf="currentAddressGroup.get('address')?.errors?.['maxlength']">Maximum 255
+                                characters allowed.</div>
+                        </div>
+                    </div>
+
+                    <!-- City -->
+                    <div class="col-md-4">
+                        <label class="form-label">City</label>
+                        <input class="form-control" formControlName="city" />
+                        <div class="text-danger small"
+                            *ngIf="currentAddressGroup.get('city')?.touched && currentAddressGroup.get('city')?.invalid">
+                            <div *ngIf="currentAddressGroup.get('city')?.errors?.['required']">City is required.</div>
+                            <div *ngIf="currentAddressGroup.get('city')?.errors?.['maxlength']">Maximum 100 characters
+                                allowed.</div>
+                        </div>
+                    </div>
+
+                    <!-- State -->
+                    <div class="col-md-4">
+                        <label class="form-label">State</label>
+                        <input class="form-control" formControlName="state" />
+                        <div class="text-danger small"
+                            *ngIf="currentAddressGroup.get('state')?.touched && currentAddressGroup.get('state')?.invalid">
+                            <div *ngIf="currentAddressGroup.get('state')?.errors?.['required']">State is required.</div>
+                            <div *ngIf="currentAddressGroup.get('state')?.errors?.['maxlength']">Maximum 100 characters
+                                allowed.</div>
+                        </div>
+                    </div>
+
+                    <!-- Postal Code -->
+                    <div class="col-md-4">
+                        <label class="form-label">Postal Code</label>
+                        <input class="form-control" formControlName="postalCode" />
+                        <div class="text-danger small"
+                            *ngIf="currentAddressGroup.get('postalCode')?.touched && currentAddressGroup.get('postalCode')?.invalid">
+                            <div *ngIf="currentAddressGroup.get('postalCode')?.errors?.['required']">Postal code is
+                                required.</div>
+                            <div *ngIf="currentAddressGroup.get('postalCode')?.errors?.['pattern']">Invalid postal code
+                                format.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Is Default -->
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" formControlName="isDefault"
+                        id="defaultAddress{{ currentAddressIndex }}">
+                    <label class="form-check-label" for="defaultAddress{{ currentAddressIndex }}">
+                        Is Default Address
+                    </label>    
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Navigation Buttons -->
+        <div class="text-center mt-3">
+            <button type="button" class="btn btn-outline-secondary me-2" (click)="previousAddress()"
+                [disabled]="currentAddressIndex === 0">
+                Previous
+            </button>
+            <button type="button" class="btn btn-outline-primary" (click)="nextAddress()"
+                [disabled]="currentAddressIndex === addressFormArray.length - 1">
+                Next
+            </button>
+            <p class="text-muted mt-2">Address {{ currentAddressIndex + 1 }} of {{ addressFormArray.length }}</p>
+        </div>
+
+        <div class="text-end mt-3">
+            <button type="button" class="btn btn-info px-4" (click)="updateAddress()">Update Address</button>
+        </div>
+    </div>
+
+    <!-- DELIVERY Section -->
+    <div *ngIf="role === 'DELIVERY_PARTNER'" class="border bg-white rounded p-3 mb-4 shadow-sm">
+        <h5 class="text-success mb-3">Delivery Person Details</h5>
+        <div class="row g-3">
+
+
+            <div class="col-md-4">
+                <label class="form-label">Aadhaar Card</label><br>
+                <a [href]="profileForm.get('aadhaarCard')?.value" target="_blank"
+                    *ngIf="profileForm.get('aadhaarCard')?.value" class="d-inline-block me-3 mt-1">
+                    <img [src]="profileForm.get('aadhaarCard')?.value" alt="Vehicle RC"
+                        style="height: 60px; border: 1px solid #ccc;">
+                </a>
+
+                <!-- Edit Icon -->
+                <label for="aadhaarCard" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-pencil-fill"></i> Upload New
+                </label>
+                <input type="file" id="aadhaarCard" hidden (change)="onFileChange($event, 'aadhaarCard')" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">PAN Card</label><br>
+                <a [href]="profileForm.get('panCard')?.value" target="_blank" *ngIf="profileForm.get('panCard')?.value"
+                    class="d-inline-block me-3 mt-1">
+                    <img [src]="profileForm.get('panCard')?.value" alt="Vehicle RC"
+                        style="height: 60px; border: 1px solid #ccc;">
+                </a>
+
+                <!-- Edit Icon -->
+                <label for="panCard" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-pencil-fill"></i> Upload New
+                </label>
+                <input type="file" id="panCard" hidden (change)="onFileChange($event, 'panCard')" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" class="form-control" formControlName="dateOfBirth">
+
+                <div class="text-danger mt-1"
+                    *ngIf="profileForm.get('dateOfBirth')?.touched && profileForm.get('dateOfBirth')?.invalid">
+                    <div *ngIf="profileForm.get('dateOfBirth')?.errors?.['required']">
+                        Date of Birth is required.
+                    </div>
+                    <div *ngIf="profileForm.get('dateOfBirth')?.errors?.['notPastDate']">
+                        Date of Birth must be in the past.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-2">
+
+            <div class="col-md-4">
+                <label class="form-label">Address</label>
+                <input class="form-control" formControlName="deliveryPesronAddress" />
+                <div class="text-danger small"
+                    *ngIf="profileForm.get('deliveryPesronAddress')?.touched && profileForm.get('deliveryPesronAddress')?.invalid">
+                    <div *ngIf="profileForm.get('deliveryPesronAddress')?.errors?.['required']">Address is required.
+                    </div>
+                    <div *ngIf="profileForm.get('deliveryPesronAddress')?.errors?.['maxlength']">Maximum 255
+                        characters allowed.</div>
+                </div>
+            </div>
+
+            <!-- City -->
+            <div class="col-md-4">
+                <label class="form-label">City</label>
+                <input class="form-control" formControlName="city" />
+                <div class="text-danger small"
+                    *ngIf="profileForm.get('city')?.touched && profileForm.get('city')?.invalid">
+                    <div *ngIf="profileForm.get('city')?.errors?.['required']">City is required.</div>
+                    <div *ngIf="profileForm.get('city')?.errors?.['maxlength']">Maximum 100 characters
+                        allowed.</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">State</label>
+                <input class="form-control" formControlName="state" />
+                <div class="text-danger small"
+                    *ngIf="profileForm.get('state')?.touched && profileForm.get('state')?.invalid">
+                    <div *ngIf="profileForm.get('state')?.errors?.['required']">State is required.</div>
+                    <div *ngIf="profileForm.get('state')?.errors?.['maxlength']">Maximum 100 characters
+                        allowed.</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Postal Code</label>
+                <input class="form-control" formControlName="pincode" />
+                <div class="text-danger small"
+                    *ngIf="profileForm.get('pincode')?.touched && profileForm.get('pincode')?.invalid">
+                    <div *ngIf="profileForm.get('pincode')?.errors?.['required']">Postal code is
+                        required.</div>
+                    <div *ngIf="profileForm.get('pincode')?.errors?.['pattern']">Invalid postal code
+                        format.</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Vehicle Details -->
+        <!-- Show this form ONLY when no vehicle details (empty vehicleType) -->
+        <div *ngIf="!hasSavedVehicleDetails" class="bg-light rounded p-3 mt-4 shadow-sm" formGroupName="vehicleDetails">
+            <h6 class="text-secondary">Vehicle Details</h6>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Vehicle Type</label>
+                    <select class="form-control" formControlName="vehicleType">
+                        <option value="">-- Select Vehicle Type --</option>
+                        <option *ngFor="let type of vehicleTypes" [value]="type">{{ type }}</option>
+                    </select>
+                    <div class="text-danger"
+                        *ngIf="profileForm.get('vehicleDetails.vehicleType')?.touched && profileForm.get('vehicleDetails.vehicleType')?.errors?.['required']">
+                        Vehicle Type is required.
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Vehicle RC</label><br>
+                    <input type="file" (change)="onFileSelected($event, 'vehicleRc')" />
+                    <div class="text-danger"
+                        *ngIf="profileForm.get('vehicleDetails.vehicleRc')?.touched && profileForm.get('vehicleDetails.vehicleRc')?.errors?.['required']">
+                        Vehicle RC document is required.
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Driving License</label><br>
+                    <input type="file" (change)="onFileSelected($event, 'drivingLicense')" />
+                    <div class="text-danger"
+                        *ngIf="profileForm.get('vehicleDetails.drivingLicense')?.touched && profileForm.get('vehicleDetails.drivingLicense')?.errors?.['required']">
+                        Driving License document is required.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Show this form ONLY when vehicle details exist -->
+        <div *ngIf="hasSavedVehicleDetails" class="bg-light rounded p-3 mt-4 shadow-sm" formGroupName="vehicleDetails">
+            <h6 class="text-secondary">Vehicle Details</h6>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Vehicle Type</label>
+                    <select class="form-control" formControlName="vehicleType">
+                        <option
+                            *ngIf="vehicleTypes.indexOf(profileForm.get('vehicleDetails.vehicleType')?.value) === -1"
+                            [value]="profileForm.get('vehicleDetails.vehicleType')?.value">
+                            {{ profileForm.get('vehicleDetails.vehicleType')?.value }}
+                        </option>
+                        <option *ngFor="let type of vehicleTypes" [value]="type">{{ type }}</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Vehicle RC</label><br>
+                    <a [href]="profileForm.get('vehicleDetails.vehicleRc')?.value" target="_blank"
+                        *ngIf="profileForm.get('vehicleDetails.vehicleRc')?.value" class="d-inline-block me-3 mt-1">
+                        <img [src]="profileForm.get('vehicleDetails.vehicleRc')?.value" alt="Vehicle RC"
+                            style="height: 60px; border: 1px solid #ccc;">
+                    </a>
+
+                    <label for="vehicleDetails.vehicleRc" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil-fill"></i> Upload New
+                    </label>
+                    <input type="file" id="vehicleDetails.vehicleRc" hidden
+                        (change)="onFileChange($event, 'vehicleRc')" />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Driving License</label><br>
+                    <a [href]="profileForm.get('vehicleDetails.drivingLicense')?.value" target="_blank"
+                        *ngIf="profileForm.get('vehicleDetails.drivingLicense')?.value"
+                        class="d-inline-block me-3 mt-1">
+                        <img [src]="profileForm.get('vehicleDetails.drivingLicense')?.value" alt="Driving License"
+                            style="height: 60px; border: 1px solid #ccc;">
+                    </a>
+                    <label for="vehicleDetails.drivingLicense" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil-fill"></i> Upload New
+                    </label>
+                    <input type="file" id="vehicleDetails.drivingLicense" hidden
+                        (change)="onFileChange($event, 'drivingLicense')" />
+                </div>
+            </div>
+        
+        </div>
+       <button class="btn btn-primary mt-3" (click)="onVehicleDetailClick()">
+                 {{ hasSavedVehicleDetails ? ' Update Vehicle Detail' : 'Add Vehicle Detail' }}
+      </button>
+        <div class="bg-light rounded p-3 mt-4 shadow-sm" formGroupName="bankDetails">
+            <h6 class="text-secondary">Bank Details</h6>
+            <div class="row g-3">
+
+                <!-- Bank Account Number -->
+                <div class="col-md-4">
+                    <label class="form-label">Account Number</label>
+                    <input class="form-control" formControlName="bankAccountNumber">
+                    <div class="text-danger small mt-1"
+                        *ngIf="profileForm.get('bankDetails.bankAccountNumber')?.touched && profileForm.get('bankDetails.bankAccountNumber')?.invalid">
+                        <div *ngIf="profileForm.get('bankDetails.bankAccountNumber')?.errors?.['required']">
+                            Bank account number is required
+                        </div>
+                        <div *ngIf="profileForm.get('bankDetails.bankAccountNumber')?.errors?.['pattern']">
+                            Invalid bank account number (must be 9 to 18 digits)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IFSC Code -->
+                <div class="col-md-4">
+                    <label class="form-label">IFSC Code</label>
+                    <input class="form-control" formControlName="ifscCode">
+                    <div class="text-danger small mt-1"
+                        *ngIf="profileForm.get('bankDetails.ifscCode')?.touched && profileForm.get('bankDetails.ifscCode')?.invalid">
+                        <div *ngIf="profileForm.get('bankDetails.ifscCode')?.errors?.['required']">
+                            IFSC code is required
+                        </div>
+                        <div *ngIf="profileForm.get('bankDetails.ifscCode')?.errors?.['pattern']">
+                            Invalid IFSC code (e.g., SBIN0123456)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPI ID -->
+                <div class="col-md-4">
+                    <label class="form-label">UPI ID</label>
+                    <input class="form-control" formControlName="upiId">
+                    <div class="text-danger small mt-1"
+                        *ngIf="profileForm.get('bankDetails.upiId')?.touched && profileForm.get('bankDetails.upiId')?.invalid">
+                       
+                        <div *ngIf="profileForm.get('bankDetails.upiId')?.errors?.['required']">
+                            UPI is required
+                        </div>
+                        <div *ngIf="profileForm.get('bankDetails.upiId')?.errors?.['pattern']">
+                            Invalid UPI ID
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Button -->
+        <button class="btn btn-primary mt-3" (click)="onBankDetailClick()">
+            {{ hasSavedBankDetails ? 'Update Bank Detail' : 'Add Bank Detail' }}
+        </button>
+
+    </div>
+
+    <!-- Common Fields -->
+    <div class="border bg-white rounded p-3 mb-4 shadow-sm">
+        <h5 class="text-info mb-3">User Info</h5>
+        <div class="row g-3">
+            <!-- Role -->
+            <div class="col-md-6">
+                <label class="form-label">Role</label>
+                <input class="form-control bg-light" formControlName="role" readonly>
+            </div>
+
+            <!-- Created At -->
+            <div class="col-md-6">
+                <label class="form-label">Joined Date</label>
+                <input class="form-control bg-light" [value]="formatDate(profileForm.get('createdAt')?.value)" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Section -->
+    <div *ngIf="role !== 'ADMIN'" class="border bg-white rounded p-3 shadow-sm">
+        <h5 class="text-primary mb-3">Status</h5>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">status</label>
+                <input class="form-control" formControlName="isVerified" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Blocked</label>
+                <div class="form-control bg-light" readonly>
+                    {{ profileForm.get('isBlocked')?.value ? 'Yes' : 'No' }}
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Deleted</label>
+                <div class="form-control bg-light" readonly>
+                    {{ profileForm.get('isDeleted')?.value ? 'Yes' : 'No' }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Submit Button -->
+    <div class="text-end mt-4 mb-4" *ngIf="role === 'SHOP'">
+        <button type="button" class="btn btn-success px-4" (click)="updateShopInfo()">Update Profile</button>
+    </div>
+    <div class="text-end mt-4 mb-4" *ngIf="role === 'ADMIN'">
+        <button type="button" class="btn btn-success px-4" (click)="updateAdminInfo()">Update Profile</button>
+    </div>
+    <div class="text-end mt-4 mb-4" *ngIf="role === 'DELIVERY_PARTNER'">
+        <button type="button" class="btn btn-success px-4" (click)="updateDeliveryPersonInfo()">Update Profile</button>
+    </div>
+    <!-- RESET PASSWORD SECTION -->
+<div class="border bg-white rounded p-3 mb-4 shadow-sm">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="text-danger mb-0">Reset Password</h5>
+    <button type="button" class="btn btn-outline-danger btn-sm" (click)="showForm = !showForm">
+      <i class="bi bi-shield-lock"></i>
+      {{ showForm ? 'Cancel' : 'Change Password' }}
+    </button>
+  </div>
+
+  <form *ngIf="showForm" [formGroup]="resetPasswordForm" (ngSubmit)="onResetPassword()">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label for="oldPassword" class="form-label">Old Password</label>
+        <input type="password" id="oldPassword" formControlName="oldPassword" class="form-control" placeholder="Enter old password" />
+        <div class="text-danger small mt-1" *ngIf="submitted && f['oldPassword']?.errors?.['required']">
+          Old password is required
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label for="newPassword" class="form-label">New Password</label>
+        <input type="password" id="newPassword" formControlName="newPassword" class="form-control" placeholder="Enter new password" />
+        <div class="text-danger small mt-1" *ngIf="submitted && f['newPassword']?.errors?.['required']">
+          New password is required
+        </div>
+        <div class="text-danger small mt-1" *ngIf="submitted && f['newPassword']?.errors?.['pattern']">
+          Must contain uppercase, lowercase, digit, special character (min 8 chars)
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <input type="password" id="confirmPassword" formControlName="confirmPassword" class="form-control" placeholder="Re-enter new password" />
+        <div class="text-danger small mt-1" *ngIf="submitted && f['confirmPassword']?.errors?.['required']">
+          Confirm password is required
+        </div>
+        <div class="text-danger small mt-1" *ngIf="submitted && resetPasswordForm.errors?.['passwordMismatch']">
+          Passwords do not match
+        </div>
+      </div>
+    </div>
+
+    <div class="text-end mt-3">
+      <button type="submit" class="btn btn-danger px-4">
+        <i class="bi bi-arrow-repeat"></i> Update Password
+      </button>
+    </div>
+  </form>
+</div>
+
+</form>
+

@@ -1,0 +1,80 @@
+<section class="py-4"
+  style="background-image: url('images/Background/background-pattern.jpg'); background-repeat: no-repeat; background-size: cover;">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+
+        <div class="banner-blocks" *ngIf="topProducts.length >= 3">
+
+          <!-- Featured Product (Top 1) -->
+          <div class="banner-ad large bg-light-blue block-1 rounded shadow p-3 mb-4">
+            <div class="swiper main-swiper">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <div class="row banner-content align-items-center g-3">
+                    <!-- Content -->
+                    <div class="content-wrapper col-md-6 d-flex flex-column justify-content-center px-4">
+                      <div class="categories my-2 text-warning fw-semibold fs-6 text-uppercase">Top Deal</div>
+                      <h2 class="fw-bold text-dark mb-3">{{ topProducts[0].productName }}</h2>
+                      <p class="text-muted">{{ topProducts[0].description || 'Amazing product at great discount!' }}</p>
+                      <button (click)="viewProduct(topProducts[0].productId)"
+                        class="btn btn-outline-dark mt-2 px-3 py-2 rounded-pill">
+                        Shop Collection
+                      </button>
+                    </div>
+                    <!-- Image -->
+                    <div class="img-wrapper col-md-6 d-flex align-items-center justify-content-center"
+                      style="min-height: 450px;">
+                      <img [src]="topProducts[0].productImage" class="img-fluid rounded shadow"
+                        style="max-height: 500px; width: 100%; object-fit: contain;"
+                        alt="{{ topProducts[0].productName }}">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+
+          <!-- Product Ad Block 2 -->
+          <div class="banner-ad block-2 bg-soft-green d-flex align-items-center rounded shadow p-3 mb-3">
+            <div class="row banner-content align-items-center">
+              <div class="content-wrapper col-md-7 px-4">
+                <div class="categories sale text-danger fw-semibold fs-6">{{ topProducts[1].discount }}% Off</div>
+                <h4 class="banner-title fw-bold text-dark">{{ topProducts[1].productName }}</h4>
+                <button (click)="viewProduct(topProducts[1].productId)"
+                  class="btn btn-outline-dark mt-2 px-3 py-2 rounded-pill">
+                  Shop Collection
+                </button>
+              </div>
+              <div class="img-wrapper col-md-5 text-center">
+                <img [src]="topProducts[1].productImage" class="img-fluid rounded"
+                  style="max-height: 300px; object-fit: contain;" alt="{{ topProducts[1].productName }}">
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Ad Block 3 -->
+          <div class="banner-ad block-3 bg-soft-pink d-flex align-items-center rounded shadow p-3 mb-3">
+            <div class="row banner-content align-items-center">
+              <div class="content-wrapper col-md-7 px-4">
+                <div class="categories sale text-danger fw-semibold fs-6">{{ topProducts[2].discount }}% Off</div>
+                <h4 class="banner-title fw-bold text-dark">{{ topProducts[2].productName }}</h4>
+                <button (click)="viewProduct(topProducts[2].productId)"
+                  class="btn btn-outline-dark mt-2 px-3 py-2 rounded-pill">
+                  Shop Collection
+                </button>
+              </div>
+              <div class="img-wrapper col-md-5 text-center">
+                <img [src]="topProducts[2].productImage" class="img-fluid rounded"
+                  style="max-height: 300px; object-fit: contain;" alt="{{ topProducts[2].productName }}">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

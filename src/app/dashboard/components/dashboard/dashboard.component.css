@@ -1,0 +1,214 @@
+  .container-fluid {
+      max-width: 100% !important;
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+    .card-section {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: box-shadow 0.3s ease, border-image 0.3s ease;
+      height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      padding: 30px 50px;
+      position: relative;
+      animation: fadeInUp 0.6s ease both;
+      border: 1px solid transparent;
+    }
+    .card-section:hover {
+      border-image: linear-gradient(135deg, #ffa07a, #ff7f50) 1;
+      border-width: 2px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    /* Fade in Animation */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-weight: 700;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      user-select: none;
+      color: inherit; /* inherit from card */
+    }
+
+    /* Icon Circles */
+    .icon-circle {
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 90px;
+      height: 90px;
+      font-size: 2.5rem;
+      box-shadow: none;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      margin-left: 15px;
+      cursor: default;
+    }
+    .icon-circle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Icon Colors */
+    .shop-icon {
+      background-color: #739fff;
+      border-color: #3a68cc;
+      color: white;
+    }
+    .delivery-icon {
+      background-color: #ffb98f;   /* darker than card bg */
+      border-color: #ff975e;
+      color: #5a2e12;
+    }
+    .category-icon {
+      background-color: #ff91c3;
+      border-color: #cc3971;
+      color: white;
+    }
+    .product-icon {
+      background-color: #e8ce51;
+      border-color: #b39600;
+      color: white;
+    }
+    .order-icon {
+      background-color: #a27fff;
+      border-color: #6033cc;
+      color: white;
+    }
+
+    /* Stats Table */
+    .stats-table {
+      font-weight: 600;
+      color: #333;
+      font-size: 1.3rem;
+      user-select: none;
+      width: 100%;
+    }
+    .stats-headers,
+    .stats-values {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 8px;
+    }
+    .stats-headers div {
+      font-weight: 700;
+      color: #555;
+      width: 33%;
+      text-align: center;
+    }
+    .stats-values div {
+      width: 33%;
+      text-align: center;
+    }
+    .text-success {
+      color: #28a745;
+    }
+    .text-danger {
+      color: #dc3545;
+    }
+
+    /* Progress Bar */
+    .progress {
+      height: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      transition: width 0.6s ease;
+    }
+
+    /* Card Color Variants */
+    .shop-card {
+      background-color: #dbe8ff; /* light pastel blue */
+      border: 1px solid #739fff;
+      color: #1a2a6c;
+    }
+    .delivery-card {
+      background:  #ffd1b8;
+      border: 1px solid #ffb98f;
+      color: #1f5135;
+    }
+    .category-card {
+      background-color: #ffd6e8; /* light pastel pink */
+      border: 1px solid #ff91c3;
+      color: #80304a;
+    }
+    .product-card {
+      background-color: #fff6d6; /* light pastel yellow */
+      border: 1px solid #e8ce51;
+      color: #665700;
+    }
+    .order-card {
+      background-color: #e8d6ff; /* light pastel purple */
+      border: 1px solid #a27fff;
+      color: #4a2e7c;
+    }
+
+    /* KPI Badge */
+    .kpi-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 0.9rem;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background-color: rgba(255, 255, 255, 0.8);
+      color: #333;
+      font-weight: 600;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: background-color 0.3s ease;
+    }
+    .kpi-badge.positive {
+      color: #28a745;
+    }
+    .kpi-badge.negative {
+      color: #dc3545;
+    }
+.kpi-badge.neutral {
+  background-color: #dee2e6;
+  color: #495057;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 4px 12px;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+.dashboard-container {
+  /* background: url('/images/Background/123.jpg') no-repeat center center fixed; */
+  background-size: cover;
+  background-color: #d8ebff;
+  min-height: 100vh;
+  padding: 2rem;
+}
+ .card-section {
+  background-color: rgba(255, 255, 255, 0.9); 
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+} 
+input[type="text"] {
+  outline: none;
+}
+/* .card-section {
+  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+} */

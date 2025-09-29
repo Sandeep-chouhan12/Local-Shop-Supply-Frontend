@@ -1,0 +1,8 @@
+.card {
+  background: #f8f9fa;
+}
+
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched {
+  border-color: #dc3545;
+}

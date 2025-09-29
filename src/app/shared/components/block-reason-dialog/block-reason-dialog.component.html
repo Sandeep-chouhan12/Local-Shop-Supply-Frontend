@@ -1,0 +1,21 @@
+<div class="dialog-wrapper">
+  <h2 class="dialog-title">
+    {{ data.isBlocked ? '🚫 Block User' : '✅ Unblock User' }}
+  </h2>
+
+  <p class="dialog-subtitle">
+    Please provide a reason for {{ data.isBlocked ? 'blocking' : 'unblocking' }} this user.
+  </p>
+
+  <!-- Direct textarea, no mat-form-field -->
+  <textarea
+    class="reason-textarea"
+    [(ngModel)]="reason"
+    placeholder="Enter reason here..."
+  ></textarea>
+
+  <div class="dialog-actions">
+    <button mat-stroked-button color="warn" (click)="dialogRef.close()">Cancel</button>
+    <button mat-flat-button color="primary" [disabled]="!reason.trim()" (click)="submit()">Submit</button>
+  </div>
+</div>

@@ -1,0 +1,489 @@
+<div class="d-flex gap-2 align-items-center">
+  <h2 class="font-18 medium black mb-0" (click)="goBack()">
+    <img src="assets/images/svg/Back-Icon.svg" class="cursor-pointer" height="30" width="30" />
+    Back
+  </h2>
+</div>
+<div class="mat-elevation-z8" tabindex="0">
+  <!-- <div class="table-responsive table_data"> -->
+
+
+  <!-- Search and Filter Row (OUTSIDE .table-responsive) -->
+  <div class="position-sticky top-0 bg-white z-3 py-2" style="z-index: 1060; padding: 0 16px; position: relative;">
+    <div class="d-flex justify-content-start align-items-center gap-2 mb-3" style="padding: 0 16px;">
+      <!-- Search Input -->
+
+      <div style="width: 220px; height: 36px;" class="d-flex align-items-center">
+        <ng-container *ngIf="config.tableContext === 'order'; else searchBox">
+          <div style="color: #0066ff; font-weight: 500; cursor: default;">
+            Filter Orders &nbsp; →
+          </div>
+        </ng-container>
+        <ng-template #searchBox>
+          <input matInput [(ngModel)]="searchText" (ngModelChange)="applySearch()" placeholder="Search..."
+            class="form-control"
+            style="border-radius: 8px; border: 1px solid var(--themeColor); height: 36px; width: 220px; color: var(--themeColor);" />
+        </ng-template>
+      </div>
+
+      <!-- <input 
+        matInput [(ngModel)]="searchText" (ngModelChange)="applySearch()" placeholder="Search..."
+        class="form-control"
+        [ngStyle]="{
+        visibility: config.tableContext === 'order' ? 'hidden' : 'visible'
+         }"
+        style="border-radius: 8px; border: 1px solid var(--themeColor); height: 36px; width: 220px; color: var(--themeColor);" /> -->
+
+
+      <!-- Filter Button and Dropdown -->
+      <!-- Filter Button and Dropdown -->
+      <div class="position-relative" *ngIf="config.tableContext !== 'category'">
+        <button #filterButton
+          class="btn btn-outline-primary dropdown-toggle btn-sm d-flex align-items-center gap-2 px-3 py-2"
+          (click)="toggleFilterDropdown()" style="border-radius: 8px;">
+          <i class="bi bi-funnel-fill"></i>
+          <span>Filter</span>
+        </button>
+
+        <div #filterDropdown class="card p-3 position-absolute bg-white border mt-2 shadow" *ngIf="showFilterDropdown"
+          style="z-index: 9999; width: 250px; right: 0; top: 40px;">
+
+          <!-- Filters for Product -->
+          <ng-container *ngIf="config.tableContext === 'product'">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label" for="Discount">Discount</label>
+                <select class="form-select" id="Discount" [(ngModel)]="filters.Discount">
+                  <option value="">All</option>
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="brand">Brand</label>
+                <input type="text" class="form-control" id="brand" [(ngModel)]="filters.brand">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label" for="minPrice">Min Price</label>
+                <input type="number" class="form-control" id="minPrice" [(ngModel)]="filters.minPrice">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="maxPrice">Max Price</label>
+                <input type="number" class="form-control" id="maxPrice" [(ngModel)]="filters.maxPrice">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label" for="minStock">Min Stock</label>
+                <input type="number" class="form-control" id="minStock" [(ngModel)]="filters.minStock">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="maxStock">Max Stock</label>
+                <input type="number" class="form-control" id="maxStock" [(ngModel)]="filters.maxStock">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <!-- <div class="col-md-6"> -->
+              <label class="form-label" for="availability">Availability</label>
+              <select class="form-select" id="availability" [(ngModel)]="filters.availability">
+                <option value="">All</option>
+                <option value="ACTIVE">Available</option>
+                <option value="OUT_OF_STOCK">Out of Stock</option>
+              </select>
+            </div>
+            <!-- </div> -->
+          </ng-container>
+
+
+          <!-- Filters for Other Contexts -->
+          <ng-container *ngIf="config.tableContext !== 'product' && config.tableContext !== 'order'">
+            <!-- Status Filter -->
+            <div class="mb-2">
+              <label for="status" class="form-label">Status</label>
+              <select class="form-select" id="status" [(ngModel)]="filters.status">
+                <option value="">All</option>
+                <option value="PENDING">Pending</option>
+                <option value="VERIFIED">Verified</option>
+                <option value="REJECTED">Rejected</option>
+              </select>
+            </div>
+
+            <!-- isActive Filter -->
+            <div class="mb-3">
+              <label for="isActive" class="form-label">IsBlocked</label>
+              <select class="form-select" id="isActive" [(ngModel)]="filters.isActive">
+                <option value="">All</option>
+                <option [ngValue]="true">true</option>
+                <option [ngValue]="false">false</option>
+              </select>
+            </div>
+
+            <!-- Only for deliveryPerson -->
+            <div class="mb-3" *ngIf="config.tableContext === 'deliveryPerson'">
+              <label for="isAvailable" class="form-label">IsAvailable</label>
+              <select class="form-select" id="isAvailable" [(ngModel)]="filters.isAvailable">
+                <option value="">All</option>
+                <option [ngValue]="true">true</option>
+                <option [ngValue]="false">false</option>
+              </select>
+            </div>
+          </ng-container>
+
+
+          <!-- for order -->
+          <ng-container *ngIf="config.tableContext === 'order'">
+            <!-- Order Status Filter -->
+            <div class="mb-2">
+              <label for="orderStatus" class="form-label">Order Status</label>
+              <select class="form-select" id="orderStatus" [(ngModel)]="filters.orderStatus">
+                <option value="">All</option>
+                <p *ngIf="currentUserRole !== 'DELIVERY_PARTNER'">
+                  <option value="PLACED">Placed</option>
+                  <option value="VERIFIED">Verified</option>
+                  <option value="ASSIGNED">Assigned</option>
+                </p>
+                <option value="PICKED_UP">Picked Up</option>
+                <option value="DELIVERED">Delivered</option>
+                <option value="CANCELLED">Cancelled</option>
+              </select>
+            </div>
+
+            <!-- Payment Type Filter -->
+            <div class="mb-2">
+              <label for="paymentType" class="form-label">Payment Status</label>
+              <select class="form-select" id="paymentStatus" [(ngModel)]="filters.paymentStatus">
+                <option value="">All</option>
+                <option value="PENDING">Pending</option>
+                <option value="PAID">Payment Done</option>
+                <option value="COD_PENDING">cod Pending</option>
+                <option value="FAILED">failed</option>
+                <!-- <option value="UPI">UPI</option>
+                <option value="WALLET">Wallet</option> -->
+              </select>
+            </div>
+
+            <!-- Delivery Status Filter -->
+            <div class="mb-3">
+              <label for="deliveryStatus" class="form-label">Delivery Status</label>
+              <select class="form-select" id="deliveryStatus" [(ngModel)]="filters.deliveryStatus">
+                <option value="">All</option>
+                <option value="PENDING">Pending</option>
+                <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
+                <option value="DELIVERED">Delivered</option>
+              </select>
+            </div>
+          </ng-container>
+
+
+
+          <!-- Buttons -->
+          <div class="d-flex justify-content-between">
+            <button class="btn btn-sm btn-secondary" (click)="clearFilters()">Clear</button>
+            <button class="btn btn-sm btn-success" (click)="applyFilters()">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- <div class="d-flex align-items-center gap-2">
+        <select class="form-select" [(ngModel)]="selectedStatus" (change)="applySearch()"
+          style="border-radius: 8px; border: 1px solid var(--themeColor); height: 36px; width: 160px; color: var(--themeColor);">
+          <option value="">All Status</option>
+          <option value="VERIFIED">Verified</option>
+          <option value="REJECTED">Rejected</option>
+          <option value="PENDING">Pending</option>
+        </select>
+      </div> -->
+
+    <div *ngIf="!dataSource.data.length" class="d-flex justify-content-center align-items-center h-100"
+      style="margin: auto;">
+      <div class="text-center">
+        <p class="text-muted fs-5 mb-0" style="color: red !important;">Data Not Available...</p>
+      </div>
+    </div>
+
+    <div class="table-responsive table_data position-relative" style="overflow: visible;">
+      <div class="table-responsive table_data" *ngIf="dataSource.data.length">
+        <table mat-table [dataSource]="dataSource" matSort class="table-responsive cursor_pointer">
+
+          <!-- Dynamic Columns -->
+          @for (column of config.columns; track column) {
+          <ng-container [matColumnDef]="column.name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header
+              [class]="column.type === 'checkbox' ? 'Primarylight_background' : ''">
+              {{ column.displayName }}
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <!-- Render based on column type -->
+              @switch (column.type) {
+
+              @case ("image") {
+              <!-- Image column -->
+              <img [src]="element[column.name]" alt="Logo" style="width:40px; height: auto;">
+              }
+
+              @case("status") {
+              <ng-container *ngIf="element[column.name] === 'PENDING'&& !column?.disabled; else finalizedStatus">
+                <!-- Editable dropdown when status is PENDING -->
+                <button mat-button [matMenuTriggerFor]="statusMenu" class="table_status" [style.backgroundColor]="element[column.name] === 'VERIFIED' ? '#edecf8' : 
+                               (element[column.name] === 'REJECTED' ? 'rgba(255, 53, 53, 0.05)' : '#F5F6FA')"
+                  [style.color]="element[column.name] === 'VERIFIED' ? '#4F46BB' : 
+                     (element[column.name] === 'REJECTED' ? '#FF3535' : '#515563')">
+                  {{ element[column.name] }}
+                  <img src="assets/images/svg/arrow-dropdown.svg" height="14" width="14" [ngClass]="{
+        'filter-active': element[column.name] === 'VERIFIED',
+        'filter-deactive': element[column.name] === 'REJECTED',
+        'filter-temporary': element[column.name] === 'PENDING'
+      }">
+                </button>
+
+                <mat-menu #statusMenu="matMenu">
+                  <button mat-menu-item (click)="onStatusChange(element, 'VERIFIED')">VERIFIED</button>
+                  <button mat-menu-item (click)="onStatusChange(element, 'REJECTED')">REJECTED</button>
+                </mat-menu>
+              </ng-container>
+
+              <ng-template #finalizedStatus>
+                <!-- Show text when status is finalized -->
+                <span class="final-status-text" [ngClass]="{
+      'text-success': element[column.name] === 'VERIFIED',
+      'text-danger': element[column.name] === 'REJECTED'
+    }">
+                  {{ element[column.name] }}
+                </span>
+              </ng-template>
+              }
+              <!-- <mat-menu #temporary="matMenu">
+            <button mat-menu-item>1 Day</button>
+            <button mat-menu-item>7 Day</button>
+          </mat-menu> -->
+
+              @case ("html") {
+              <!-- HTML column -->
+              <span [innerHTML]="column.getValue ? column.getValue(element) : element[column.name]"></span>
+              }
+
+              @case("availability") {
+              <span class="availability-status" [ngClass]="{
+    'text-success': element[column.name] === true,
+    'text-muted': element[column.name] !== true
+  }">
+                {{ element[column.name] === true ? 'Online' : 'Offline' }}
+              </span>
+              }
+              @case ("paymentStatus") {
+              <ng-container [ngSwitch]="column.type">
+                <!-- Existing cases like 'text', 'date', etc. -->
+
+                <ng-container *ngSwitchCase="'paymentStatus'">
+                  <span [ngClass]="getStatusClass(element[column.name])">
+                    {{ element[column.name] }}
+                  </span>
+                </ng-container>
+              </ng-container>
+              }
+
+              @case ("orderStatus") {
+              <ng-container
+                *ngIf="element[column.name] !== 'CANCELLED' && element[column.name] !== 'DELIVERED'; else finalizedOrderStatus">
+
+                <!-- 👨‍✈️ Delivery Person View -->
+                <ng-container *ngIf="currentUserRole === 'DELIVERY_PARTNER'; else adminStatusOptions">
+                  <ng-container *ngIf="element[column.name] === 'ASSIGNED' || element[column.name] === 'PICKED_UP'">
+                    <button mat-button [matMenuTriggerFor]="deliveryStatusMenu" class="table_status"
+                      [style.backgroundColor]="element[column.name] === 'PICKED_UP' ? '#e0f7fa' : '#f1f8e9'"
+                      [style.color]="element[column.name] === 'PICKED_UP' ? '#00796b' : '#33691e'">
+                      {{ element[column.name] }}
+                      <img src="assets/images/svg/arrow-dropdown.svg" height="14" width="14">
+                    </button>
+                    <mat-menu #deliveryStatusMenu="matMenu">
+                      <ng-container *ngFor="let status of getDeliveryPersonStatusOptions(element[column.name])">
+                        <button mat-menu-item (click)="onOrderStatusChange(element, status, null)">
+                          {{ status }}
+                        </button>
+                      </ng-container>
+                    </mat-menu>
+                  </ng-container>
+                </ng-container>
+
+                <!-- 🧑‍💼 Admin View -->
+                <ng-template #adminStatusOptions>
+                  <button mat-button [matMenuTriggerFor]="orderStatusMenu" class="table_status" [style.backgroundColor]="element[column.name] === 'ASSIGNED' ? '#edecf8' :
+                                (element[column.name] === 'VERIFIED' ? '#e6f7e6' :
+                                (element[column.name] === 'PLACED' ? '#F5F6FA' : '#f8d7da'))" [style.color]="element[column.name] === 'ASSIGNED' ? '#4F46BB' :
+                      (element[column.name] === 'VERIFIED' ? '#28a745' :
+                      (element[column.name] === 'PLACED' ? '#515563' : '#FF3535'))">
+                    {{ element[column.name] }}
+                    <img src="assets/images/svg/arrow-dropdown.svg" height="14" width="14">
+                  </button>
+                  <mat-menu #orderStatusMenu="matMenu">
+                    <ng-container *ngFor="let status of getAllowedOrderStatusOptions(element[column.name])">
+                      <ng-container *ngIf="status !== 'CANCELLED'; else cancelWithReason">
+                        <button mat-menu-item (click)="onOrderStatusChange(element, status, null)">
+                          {{ status }}
+                        </button>
+                      </ng-container>
+                      <ng-template #cancelWithReason>
+                        <button mat-menu-item (click)="openCancelReasonDialog(element)">
+                          CANCELLED
+                        </button>
+                      </ng-template>
+                    </ng-container>
+                  </mat-menu>
+                </ng-template>
+              </ng-container>
+
+              <!-- Finalized Status -->
+              <ng-template #finalizedOrderStatus>
+                <span class="final-status-text text-danger">
+                  {{ element[column.name] }}
+                </span>
+              </ng-template>
+              }
+
+
+
+
+              @case ("text") {
+              <!-- Text column -->
+              <!-- <span>{{ element[column.name] }}</span> -->
+              <span>{{ getNestedValue(element, column.name) }}</span>
+              }
+              @case ("text") {
+              <!-- Text column -->
+              <span>{{ element[column.name] }}</span>
+              }
+
+              @case ("custom") {
+              <span>{{ column.getValue ? column.getValue(element) : element[column.name] }}</span>
+              }
+              @case ("documents") {
+              <!-- Text column -->
+              <span class="borderBottom cursor-pointer" data-bs-target="#createVendor" data-bs-toggle="modal">{{
+                element[column.name] }}</span>
+              }
+              @case ("toggle") {
+              <div>
+                <label class="switch">
+                  <input #toggleInput type="checkbox" [checked]="element && column?.name ? element[column.name] : false"
+                    [disabled]="column?.disabled"
+                    (change)="onToggleChange(element?.id, toggleInput.checked, column.name)">
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              }
+              @case ("update") {
+              <button type="button" [disabled]="column?.disabled" class="table_action_icon bgYellowLight"
+                (click)="onUpdateUser(element)">
+                <img src="assets/images/svg/edit.svg" alt="Update">
+              </button>
+              }
+              @case ("viewOrder") {
+              <button type="button" class="table_action_icon bgPrimaryLight" (click)="onViewOrder(element)">
+                <i class="bi bi-eye"></i>
+              </button>
+              }
+              @case ("action") {
+              <!-- Action buttons column -->
+              <div class="d-flex gap-3 align-items-center">
+                <ng-container *ngIf="!column?.disabled; else deletedText">
+                  <button type="button" class="table_action_icon bgRedLight" (click)="onDeleteUser(element?.id)">
+                    <img src="assets/images/svg/delete.svg">
+                  </button>
+                  <button type="button" class="table_action_icon bgPrimaryLight" (click)="onViewUser(element)">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </ng-container>
+
+                <ng-template #deletedText>
+                  <span class="text-danger fw-bold">DELETED</span>
+                </ng-template>
+                @if(config.actions?.includes('manage-permission')){
+                <h4 class="font-14 medium themeColor mb-0 cursor-pointer" [routerLink]="componentRoutes.MANAGEROLEADD">
+                  Manage Permission</h4>
+                }
+              </div>
+              }
+
+
+              @default {
+              <span>Unknown Type</span>
+              }
+              }
+            </td>
+          </ng-container>
+          }
+
+          <!-- Sticky Header -->
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Paginator -->
+    <mat-paginator [pageSizeOptions]="[5, 10, 20]" [pageSize]="pageSize" [length]="totalElements"
+      (page)="onPageChange($event)"  showFirstLastButtons>
+    </mat-paginator>
+  </div>
+</div>
+
+
+<!-- document modal -->
+<!-- <div class="modal fade" id="createVendor" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered large_modal">
+    <div class="modal-content">
+      <div class="modal-header border-0 justify-content-end">
+        <button type="button" style="background-color: transparent;border: 0;" data-bs-dismiss="modal"
+          aria-label="Close"><img src="assets/images/svg/modal-close.svg" height="40" width="40"
+            class="close-button"></button>
+      </div>
+      <div class="modal-body mb-5 border-0 modal-body-details">
+        <div id="carouselExampleControlsNoTouching" class="carousel slide" data-bs-touch="false">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="d-flex justify-content-center">
+                <img src="assets/images/png/documents-modal-img.png" class="img-fluid" alt="...">
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="d-flex justify-content-center">
+                <img src="assets/images/png/documents-modal-img.png" class="img-fluid" alt="...">
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="d-flex justify-content-center">
+                <img src="assets/images/png/documents-modal-img.png" class="img-fluid" alt="...">
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControlsNoTouching"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"><img
+                src="assets/images/svg/rightArrow.svg"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControlsNoTouching"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"><img
+                src="assets/images/svg/leftArrow.svg"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div> -->
+<!-- </div> -->

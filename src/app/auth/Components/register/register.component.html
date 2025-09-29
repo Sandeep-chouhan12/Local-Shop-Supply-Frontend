@@ -1,0 +1,242 @@
+<!-- Modified Angular registration form with validations and inline error messages -->
+<div class="register-wrapper d-flex justify-content-center align-items-center min-vh-100"
+  style="background: url('/images/Background/background-pattern.jpg') no-repeat center center / cover;">
+  <div class="register-card p-4 shadow-lg rounded bg-white" style="max-width: 850px; width: 100%;">
+
+    <div class="role-toggle d-flex justify-content-center mb-4">
+      <div class="form-check-inline role-radio-group">
+        <input type="radio" id="shopRole" name="userRole" value="SHOP" [(ngModel)]="selectedRole"
+          (change)="selectRole('SHOP')" class="role-radio" checked />
+        <label for="shopRole" class="role-label">Shop</label>
+
+        <input type="radio" id="deliveryRole" name="userRole" value="DELIVERY" [(ngModel)]="selectedRole"
+          (change)="navigateToDeliveryPartner()" class="role-radio" />
+        <label for="deliveryRole" class="role-label">Delivery Partner</label>
+      </div>
+    </div>
+
+    <h2 class="text-center mb-2">Create Account</h2>
+    <p class="text-center text-muted mb-4">Join us by filling out the form</p>
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <!-- Shop Name -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Shop Name</label>
+          <input type="text" class="form-control" formControlName="shopName" />
+          <small class="text-danger"
+            *ngIf="registerForm.get('shopName')?.invalid && registerForm.get('shopName')?.touched">
+            {{ getErrorMessage('shopName') }}
+          </small>
+        </div>
+
+        <!-- Owner Name -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Owner Name</label>
+          <input type="text" class="form-control" formControlName="name" />
+          <small class="text-danger" *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+            {{ getErrorMessage('name') }}
+          </small>
+        </div>
+
+        <!-- Mobile -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Mobile</label>
+          <input type="text" class="form-control" formControlName="mobile" />
+          <small class="text-danger" *ngIf="registerForm.get('mobile')?.invalid && registerForm.get('mobile')?.touched">
+            {{ getErrorMessage('mobile') }}
+          </small>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" formControlName="email" />
+          <small class="text-danger" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            {{ getErrorMessage('email') }}
+          </small>
+        </div>
+
+
+
+        <!-- Password -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" formControlName="password" />
+          <small class="text-danger"
+            *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            {{ getErrorMessage('password') }}
+          </small>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" class="form-control" formControlName="confirmPassword" />
+
+          <small class="text-danger" *ngIf="
+      registerForm.get('confirmPassword')?.errors?.['required'] &&
+      registerForm.get('confirmPassword')?.touched
+    ">
+            Confirm Password is required.
+          </small>
+
+          <small class="text-danger" *ngIf="
+      registerForm.get('confirmPassword')?.errors?.['passwordMismatch'] &&
+      registerForm.get('confirmPassword')?.touched
+    ">
+            Passwords do not match.
+          </small>
+        </div>
+
+        <!-- role-->
+        <input type="hidden" formControlName="role">
+
+      </div>
+
+      <div class="mb-3">
+        <button type="button" class="btn btn-outline-primary w-100" (click)="toggleAddress()">
+          {{ showAddressForm ? 'Hide' : 'Add' }} Delivery Address
+        </button>
+      </div>
+      <div *ngIf="showAddressForm" [formGroupName]="'deliveryAddressRequest'" class="border rounded p-3 mb-3 bg-light">
+        <h5 class="text-muted">Delivery Address</h5>
+        <div class="row">
+
+          <!-- Contact Person -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Contact Person</label>
+            <input type="text" class="form-control" formControlName="contactPerson" />
+            <small class="text-danger"
+              *ngIf="registerForm.get('deliveryAddressRequest.contactPerson')?.invalid && registerForm.get('deliveryAddressRequest.contactPerson')?.touched">
+              {{ getErrorMessage('contactPerson','deliveryAddressRequest') }}
+            </small>
+          </div>
+
+          <!-- Contact Number -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Contact Number</label>
+            <input type="text" class="form-control" formControlName="contactNumber" />
+            <small class="text-danger"
+              *ngIf="registerForm.get('deliveryAddressRequest.contactNumber')?.invalid && registerForm.get('deliveryAddressRequest.contactNumber')?.touched">
+              {{ getErrorMessage('contactNumber','deliveryAddressRequest') }}
+            </small>
+          </div>
+
+          <!-- Address -->
+          <div class="col-md-12 mb-3">
+            <label class="form-label">Address</label>
+            <input type="text" class="form-control" formControlName="address" />
+            <small class="text-danger"
+              *ngIf="registerForm.get('deliveryAddressRequest.address')?.invalid && registerForm.get('deliveryAddressRequest.address')?.touched">
+              {{ getErrorMessage('address','deliveryAddressRequest') }}
+            </small>
+          </div>
+
+          <!-- City -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label">City</label>
+            <input type="text" class="form-control" formControlName="city" />
+            <small class="text-danger"
+              *ngIf="registerForm.get('deliveryAddressRequest.city')?.invalid && registerForm.get('deliveryAddressRequest.city')?.touched">
+              {{ getErrorMessage('city','deliveryAddressRequest') }}
+            </small>
+          </div>
+
+          <!-- State -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label">State</label>
+            <input type="text" class="form-control" formControlName="state" />
+            <small class="text-danger"
+              *ngIf="registerForm.get('deliveryAddressRequest.state')?.invalid && registerForm.get('deliveryAddressRequest.state')?.touched">
+              {{ getErrorMessage('state','deliveryAddressRequest') }}
+            </small>
+          </div>
+
+          <!-- Postal Code -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Postal Code</label>
+            <input type="text" class="form-control" formControlName="postalCode" />
+            <small class="text-danger"
+              *ngIf="registerForm.get('deliveryAddressRequest.postalCode')?.invalid && registerForm.get('deliveryAddressRequest.postalCode')?.touched">
+              {{ getErrorMessage('postalCode','deliveryAddressRequest') }}
+            </small>
+          </div>
+
+          <!-- Country -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Country</label>
+            <input type="text" class="form-control" formControlName="country" />
+            <small class="text-danger"
+              *ngIf="registerForm.get('deliveryAddressRequest.country')?.invalid && registerForm.get('deliveryAddressRequest.country')?.touched">
+              {{ getErrorMessage('country','deliveryAddressRequest') }}
+            </small>
+          </div>
+
+          <!-- Landmark -->
+          <!-- <div class="col-md-6 mb-3">
+            <label class="form-label">Landmark</label>
+            <input type="text" class="form-control" formControlName="landmark" />
+            <small class="text-danger"
+              *ngIf="registerForm.get('deliveryAddressRequest.landmark')?.invalid && registerForm.get('deliveryAddressRequest.landmark')?.touched">
+              {{ getErrorMessage('landmark','deliveryAddressRequest') }}
+            </small>
+          </div> -->
+
+          <!-- Latitude -->
+          <!-- <div class="col-md-6 mb-3">
+            <label class="form-label">Latitude</label>
+            <input type="text" class="form-control" formControlName="latitude" />
+            <small class="text-danger"
+              *ngIf="registerForm.get('deliveryAddressRequest.latitude')?.invalid && registerForm.get('deliveryAddressRequest.latitude')?.touched">
+              {{ getErrorMessage('latitude','deliveryAddressRequest') }}
+            </small>
+          </div> -->
+
+          <!-- Longitude -->
+          <!-- <div class="col-md-6 mb-3">
+            <label class="form-label">Longitude</label>
+            <input type="text" class="form-control" formControlName="longitude" />
+            <small class="text-danger"
+              *ngIf="registerForm.get('deliveryAddressRequest.longitude')?.invalid && registerForm.get('deliveryAddressRequest.longitude')?.touched">
+              {{ getErrorMessage('longitude','deliveryAddressRequest') }}
+            </small>
+          </div> -->
+
+
+
+          <div class="col-md-12 mb-3">
+            <label class="form-label">Address Type</label>
+            <select class="form-control" formControlName="addressType">
+              <option value="">-- Select Address Type --</option>
+              <option value="SHIPPING">Shipping</option>
+              <option value="WAREHOUSE">Warehouse</option>
+              <option value="BILLING">Billing</option>
+            </select>
+            <small class="text-danger"
+              *ngIf="registerForm.get('deliveryAddressRequest.addressType')?.invalid && registerForm.get('deliveryAddressRequest.addressType')?.touched">
+              {{ getErrorMessage('addressType','deliveryAddressRequest') }}
+            </small>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">License Document</label>
+        <input type="file" class="form-control" (change)="onFileChange($event)" />
+        <small class="text-danger"
+          *ngIf="registerForm.get('businessLicenseNumber')?.invalid && registerForm.get('businessLicenseNumber')?.touched">
+          License document is required.
+        </small>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100" [disabled]="loading">
+        <span *ngIf="!loading">Register</span>
+        <span *ngIf="loading">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Registering...
+        </span>
+      </button>
+    </form>
+  </div>
+</div>

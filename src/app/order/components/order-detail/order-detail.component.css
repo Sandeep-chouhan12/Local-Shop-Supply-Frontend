@@ -1,0 +1,29 @@
+.bg-indigo {
+  background-color: #6610f2 !important;
+  color: white;
+}/* Indigo background for header */
+.bg-indigo {
+  background-color: #4f46e5 !important; /* Indigo 600 from Tailwind palette or any shade you prefer */
+  color: white !important;
+}
+
+/* Indigo border for card */
+.border-indigo {
+  border-color: #4f46e5 !important;
+}
+
+/* Outline Indigo button */
+.btn-outline-indigo {
+  color: #4f46e5;
+  border-color: #4f46e5;
+  background-color: transparent;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline-indigo:hover,
+.btn-outline-indigo:focus {
+  color: white;
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  text-decoration: none;
+}

@@ -1,0 +1,160 @@
+:root {
+    --soft-green: #eef8e7;
+    --soft-pink: #fcefee;
+    --light-blue: #eaf6fc;
+  }
+  
+  .bg-soft-green {
+    background-color: var(--soft-green);
+  }
+  
+  .bg-soft-pink {
+    background-color: var(--soft-pink);
+  }
+  
+  .bg-light-blue {
+    background-color: var(--light-blue);
+  }
+  
+  .banner-blocks {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  
+  .block-1 { grid-area: 1 / 1 / 3 / 8; }
+  .block-2 { grid-area: 1 / 8 / 2 / 13; }
+  .block-3 { grid-area: 2 / 8 / 3 / 13; }
+  
+  @media screen and (max-width:1140px) {
+    .banner-blocks {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(3, auto);
+    }
+    .block-1, .block-2, .block-3 {
+      grid-area: auto;
+    }
+  }
+  
+  .banner-ad {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    padding: 2rem;
+  }
+  
+  .banner-ad .categories {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    font-family: 'Garamond', serif;
+  }
+  
+  .banner-ad .sale {
+    position: relative;
+    font-weight: bold;
+    font-size: 1.25rem;
+  }
+  
+  .banner-ad .sale::before {
+    content: '';
+    position: absolute;
+    width: 80px;
+    bottom: -5px;
+    border-bottom: 1px solid #000;
+  }
+  
+  .banner-ad .sale::after {
+    content: 'SALE';
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    position: absolute;
+    bottom: -15px;
+    right: 0;
+    color: #555;
+  }
+  
+  .banner-title {
+    font-size: 1.75rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+  }
+  
+  .btn {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+  }
+  
+  /* Swiper styles */
+  .main-swiper {
+    height: 100%;
+    width: 100%;
+  }
+  
+  .swiper-pagination {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    border-radius: 50%;
+    background: #ffc43f;
+    opacity: 0.5;
+  }
+  
+  .swiper-pagination-bullet-active {
+    background: #ffc43f;
+    opacity: 1;
+  }
+  
+
+  .bg-soft-green {
+    background-color: #eef8e7 !important;
+  }
+  .bg-soft-pink {
+    background-color: #fcefee !important;
+  }
+  .bg-light-blue {
+    background-color: #eaf6fc !important;
+  }
+
+  .banner-ad {
+    min-height: 300px; /* adjust as needed */
+  }
+  
+  .btn:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+img:hover {
+  filter: brightness(1.05);
+  transition: filter 0.3s ease;
+}
+.uniform-product-image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.uniform-product-image:hover {
+  transform: scale(1.03);
+}
+
+.image-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 320px;
+}
